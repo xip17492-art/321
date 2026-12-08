@@ -71,8 +71,8 @@ function delCost(i){if(confirm("確定刪除「"+costs[i].name+"」？")){costs.
 function resetData(){if(confirm("恢復初始預算與任務？")){localStorage.removeItem("hokkaidoCosts");localStorage.removeItem("hokkaidoTasks");costs=initial.map(x=>({name:x[0],total:x[1],status:x[2]}));done=Array(taskList.length).fill(false);render();renderTasks()}}
 function renderTasks(){const b=document.getElementById("tasksBox");b.innerHTML="";taskList.forEach((t,i)=>{const l=document.createElement("label");l.style.display="block";l.style.padding="7px 0";l.innerHTML='<input type="checkbox" style="width:22px;height:22px;vertical-align:middle;margin-right:8px" '+(done[i]?"checked":"")+' onchange="done['+i+']=this.checked;localStorage.setItem(\'hokkaidoTasks\',JSON.stringify(done));renderTasks()"> '+t;b.appendChild(l)});const n=done.filter(Boolean).length;document.getElementById("taskTotal").textContent=taskList.length;document.getElementById("taskDone").textContent=n;document.getElementById("taskPct").textContent=Math.round(n/taskList.length*100)+"%"}
 function renderSettlement(){
-  const me=13558+16836+15707+11051;
-  const sb=12948+11051;
+  const me=13558+16836+15707;
+  const sb=12948;
   const shared=13558+16836+15707+12948;
   const half=shared/2;
   // 星宇 11,051 元是各自負擔，不列入互相找補；只計算共同支出的超額付款
