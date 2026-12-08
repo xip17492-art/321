@@ -4755,6 +4755,44 @@
       "codes": [],
       "article_date": "2026-11-28",
       "results": []
+    },
+    {
+      "title": "台股這波殺得比2008年還狠？老股民回憶：當年腰斬根本沒得逃 - UDN",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA1dHpWVzdUQnUwXzRlSXp3Rl9vMDNpSVo5Q084STQ0WFl0YmhfUlBSZGJucXJlUENLRThKT1VBXy1hbkJzYlpQSHhXR2hvamZVLXfSAVdBVV95cUxQUXQzc3ZlUjVkb1dOdUUxbWhfcWdSZWM3ak5MTVBWNXg1WGhxcDRmOHFnc2FfeEtCV25ob2hCOHYyNkNIN3IzMkVfOENmZExBa3hCYnZKSVU?oc=5",
+      "published": "Wed, 04 Nov 2026 08:00:00 GMT",
+      "analyst": null,
+      "codes": [
+        "2008"
+      ],
+      "article_date": "2026-11-04",
+      "results": []
+    },
+    {
+      "title": "蘋果不只是科技股！分析師看好現金流封「超級必需消費股」 - 鉅亨網",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBXWHhJTWRTWHBrY1BJcGt1aEdVWVZDODB0aGZxMmh0VDJSY3VKRGtyOXltWGRuTERZaFZuMENBc2ctU3BoMDM4VkFES2drdFE?oc=5",
+      "published": "Tue, 08 Dec 2026 04:00:47 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-12-08",
+      "results": []
+    },
+    {
+      "title": "雞排還不打算請？郭哲榮喊「真V轉了」：股票莫名其妙地跌、漲也就會如此 - UDN",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE0zclh0aEpLVUo1VVQ4aGh6ejNUUE1hNmxOakxseFAxU2VYYTU4RTdfOE5SSW1lVHk4bnhRaVUyb1ZLcWdjcGVWNjZRZFF6ZTlvNWfSAVdBVV95cUxOVUhsaDJ6X01ndzdHRkZuY1lzZzk4Q3pHOGJsbVNjYlVSWVhhV1owbGppUTZFWlFkRV9aTDhPU1QzWkRBTmtOTXdyZjMzRnZwYmVxVGJ0Um8?oc=5",
+      "published": "Tue, 01 Dec 2026 03:30:39 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-12-01",
+      "results": []
+    },
+    {
+      "title": "抱股過中秋買什麼？分析師點名這五大類股 - 經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB6bW4zVzZ2T1cxUWVHcERxSWVvR01jaWNxRnQtNnlPX3Uxa09yYVVDM2lERDMzek15c0Zud0dMenl4NmJYWkQ4LVltbWF0Z0NrdWtieXNBQ3Nwd9IBX0FVX3lxTE52dnJsZkFZV3pUZnFnbXFHdDdWRHJadnFXcXhiekFBLTF2MHM4ZHU5T1h4WmpOTHVXWDAtT29HM01wakdiT1k5Z2N1ajFhQ096SW15SjZlc24wSmtqcnRv?oc=5",
+      "published": "Thu, 24 Sep 2026 07:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-09-24",
+      "results": []
     }
   ],
   "analysts": {
@@ -5209,6 +5247,6 @@
       "confidence": "樣本不足"
     }
   },
-  "last_scan": "2026-12-08T00:32+00:00",
+  "last_scan": "2026-12-08T18:01+00:00",
   "method": "僅接受明確可辨識的分析師姓名＋存在於當期股票資料的4位代號；以文章日期後第3個交易日收盤相對報酬計算，未完成T+3不計入勝率。"
 }
