@@ -17,21 +17,28 @@
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" onclick="addCost()">＋新增項目</button><button class="btn" onclick="save()">💾儲存</button><button class="btn" onclick="resetData()">↺恢復初始</button></div>
 <p class="muted">金額欄位可直接點擊輸入；資料會保存在這支 iPhone 的 Safari。建議用 Safari 網址開啟，不要用「檔案」預覽。</p></section>
 
-<section id="settlement" class="card"><h2>💰 兩人付款／平均結算</h2>
+<section id="settlement" class="card"><h2>💰 兩人即時結算｜當地可直接補記</h2>
 <div class="grid">
+<div><div class="muted">目前孫寶還欠我</div><div id="balance" class="stat">NT$ 0</div></div>
 <div><div class="muted">我目前已付</div><div id="mePaid" class="stat">NT$ 0</div></div>
 <div><div class="muted">孫寶目前已付</div><div id="sbPaid" class="stat">NT$ 0</div></div>
-<div><div class="muted">共同支出各半</div><div id="sharedHalf" class="stat">NT$ 0</div></div>
 </div>
 <div id="settlementText" class="good" style="margin-top:12px">計算中…</div>
-<p class="muted">規則：共同支出（虎航、租車、We Hotel、札幌住宿）兩人平均；星宇回程 11,051 元為「各自負擔」，不列入互相找補。</p>
-<div style="overflow:auto;margin-top:12px"><table><thead><tr><th>付款項目</th><th>金額</th><th>付款人</th><th>分攤方式</th></tr></thead><tbody>
-<tr><td>虎航去程</td><td>NT$ 13,558</td><td>我</td><td>共同／各半</td></tr>
-<tr><td>星宇回程</td><td>NT$ 11,051 × 2</td><td>各自</td><td>各自負擔</td></tr>
-<tr><td>租車</td><td>NT$ 16,836</td><td>我</td><td>共同／各半</td></tr>
-<tr><td>We Hotel</td><td>NT$ 15,707</td><td>我</td><td>共同／各半</td></tr>
-<tr><td>12/21–12/24 札幌住宿</td><td>NT$ 12,948</td><td>孫寶</td><td>共同／各半</td></tr>
-</tbody></table></div></section>
+<p class="muted">基準：共同支出兩人平均；星宇回程 11,051 元各自負擔。你們到北海道後，如果孫寶再請你吃飯、代你付款，直接在下面新增一筆「抵債」金額，就會自動扣掉他欠你的金額。</p>
+<div style="overflow:auto;margin-top:12px"><table><thead><tr><th>項目</th><th>金額</th><th>誰付款</th><th>用途</th><th>刪除</th></tr></thead><tbody>
+<tr><td>虎航去程</td><td>NT$ 13,558</td><td>我</td><td>共同／各半</td><td>—</td></tr>
+<tr><td>星宇回程</td><td>NT$ 11,051 × 2</td><td>各自</td><td>各自負擔</td><td>—</td></tr>
+<tr><td>租車</td><td>NT$ 16,836</td><td>我</td><td>共同／各半</td><td>—</td></tr>
+<tr><td>We Hotel</td><td>NT$ 15,707</td><td>我</td><td>共同／各半</td><td>—</td></tr>
+<tr><td>12/21–12/24 札幌住宿</td><td>NT$ 12,948</td><td>孫寶</td><td>共同／各半</td><td>—</td></tr>
+</tbody></table></div>
+<div style="margin-top:16px;padding:12px;background:#f7f9fc;border-radius:12px">
+<b>🍜 當地新增「請客／代付抵債」</b>
+<div class="muted">例如：孫寶請你吃飯 NT$1,200 → 欠款直接減少 NT$1,200。</div>
+<div id="adjustments" style="margin-top:10px"></div>
+<button class="btn" onclick="addAdjustment()">＋新增一筆當地抵債</button>
+</div>
+</section>
 
 <section id="plan"><h2>🕐 每日行程</h2>
 <div class="card"><h2>Day 1｜12/21 新千歲 → 札幌</h2><div class="route">CTS 10:55 → 租車 → 白色戀人公園 → 北海道神宮 → 大通 → 狸小路</div><div class="item"><span class="time">10:55</span>抵達新千歲、入境取行李</div><div class="item"><span class="time">11:40</span>租車、確認雪胎／車況</div><div class="item"><span class="time">14:30</span>白色戀人公園</div><div class="item"><span class="time">16:20</span>北海道神宮</div><div class="item"><span class="time">17:40</span>大通公園</div><div class="item"><span class="time">19:10</span>狸小路晚餐／採買</div></div>
@@ -68,14 +75,31 @@ function renderSettlement(){
   const sb=12948+11051;
   const shared=13558+16836+15707+12948;
   const half=shared/2;
+  const baseDebt=(me-half)-(sb-half);
+  const adjustments=JSON.parse(localStorage.getItem("hokkaidoAdjustments")||"[]");
+  const sbOffset=adjustments.filter(x=>x.payer==="孫寶").reduce((a,x)=>a+(Number(x.amount)||0),0);
+  const meOffset=adjustments.filter(x=>x.payer==="我").reduce((a,x)=>a+(Number(x.amount)||0),0);
+  const debt=baseDebt-sbOffset+meOffset;
   document.getElementById("mePaid").textContent=yen(me);
   document.getElementById("sbPaid").textContent=yen(sb);
-  document.getElementById("sharedHalf").textContent=yen(half);
-  const diff=me-half-(sb-half);
+  document.getElementById("balance").textContent=yen(Math.max(debt,0));
   const box=document.getElementById("settlementText");
-  if(diff>0){box.innerHTML="<b>結算結果：孫寶應付給我 "+yen(diff)+"</b><br>星宇 11,051 元已視為各自負擔，不互相找補。";}
-  else if(diff<0){box.innerHTML="<b>結算結果：我應付給孫寶 "+yen(-diff)+"</b><br>星宇 11,051 元已視為各自負擔，不互相找補。";}
-  else{box.innerHTML="<b>結算結果：目前剛好平均，不需互相轉帳。</b>";}
+  if(debt>0){box.innerHTML="<b>目前結算：孫寶還要付我 "+yen(debt)+"</b><br>之後每次孫寶請客／代付，填入下方「當地抵債」，系統會自動扣除。";}
+  else if(debt<0){box.innerHTML="<b>目前結算：我還要付孫寶 "+yen(-debt)+"</b><br>已把當地抵債一併計入。";}
+  else{box.innerHTML="<b>目前結算：已完全打平，不需再轉帳。</b>";}
+  renderAdjustments();
 }
+function renderAdjustments(){
+  const box=document.getElementById("adjustments"); if(!box)return;
+  const a=JSON.parse(localStorage.getItem("hokkaidoAdjustments")||"[]"); box.innerHTML="";
+  a.forEach((x,i)=>{
+    const row=document.createElement("div"); row.style.display="grid"; row.style.gridTemplateColumns="1.4fr .9fr 1fr auto"; row.style.gap="6px"; row.style.marginBottom="7px";
+    row.innerHTML='<input value="'+esc(x.name)+'" placeholder="例如：函館晚餐" onchange="updateAdjustment('+i+',\'name\',this.value)"><input type="number" min="0" step="1" value="'+(Number(x.amount)||0)+'" placeholder="金額" onchange="updateAdjustment('+i+',\'amount\',this.value)"><select onchange="updateAdjustment('+i+',\'payer\',this.value)"><option '+(x.payer==="孫寶"?"selected":"")+'>孫寶</option><option '+(x.payer==="我"?"selected":"")+'>我</option></select><button class="btn danger" onclick="deleteAdjustment('+i+')">刪除</button>';
+    box.appendChild(row);
+  });
+}
+function addAdjustment(){const a=JSON.parse(localStorage.getItem("hokkaidoAdjustments")||"[]");a.push({name:"當地請客／代付",amount:0,payer:"孫寶"});localStorage.setItem("hokkaidoAdjustments",JSON.stringify(a));renderSettlement();}
+function updateAdjustment(i,k,v){const a=JSON.parse(localStorage.getItem("hokkaidoAdjustments")||"[]");a[i][k]=k==="amount"?Math.max(0,Number(v)||0):v;localStorage.setItem("hokkaidoAdjustments",JSON.stringify(a));renderSettlement();}
+function deleteAdjustment(i){const a=JSON.parse(localStorage.getItem("hokkaidoAdjustments")||"[]");a.splice(i,1);localStorage.setItem("hokkaidoAdjustments",JSON.stringify(a));renderSettlement();}
 render();renderTasks();renderSettlement();
 </script></body></html>
