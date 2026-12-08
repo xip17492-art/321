@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-09T02:03+08:00",
+  "generated_at": "2026-12-09T02:30+08:00",
   "method": "歷史收盤＋成交量 walk-forward；每個訊號只使用當日及以前資料，T+3 不使用未來資料判斷訊號。",
   "events": 29983,
   "stocks_tested": 1091,
