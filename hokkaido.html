@@ -17,6 +17,22 @@
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" onclick="addCost()">＋新增項目</button><button class="btn" onclick="save()">💾儲存</button><button class="btn" onclick="resetData()">↺恢復初始</button></div>
 <p class="muted">金額欄位可直接點擊輸入；資料會保存在這支 iPhone 的 Safari。建議用 Safari 網址開啟，不要用「檔案」預覽。</p></section>
 
+<section id="settlement" class="card"><h2>💰 兩人付款／平均結算</h2>
+<div class="grid">
+<div><div class="muted">我目前已付</div><div id="mePaid" class="stat">NT$ 0</div></div>
+<div><div class="muted">孫寶目前已付</div><div id="sbPaid" class="stat">NT$ 0</div></div>
+<div><div class="muted">共同支出各半</div><div id="sharedHalf" class="stat">NT$ 0</div></div>
+</div>
+<div id="settlementText" class="good" style="margin-top:12px">計算中…</div>
+<p class="muted">規則：共同支出（虎航、租車、We Hotel、札幌住宿）兩人平均；星宇回程 11,051 元為「各自負擔」，不列入互相找補。</p>
+<div style="overflow:auto;margin-top:12px"><table><thead><tr><th>付款項目</th><th>金額</th><th>付款人</th><th>分攤方式</th></tr></thead><tbody>
+<tr><td>虎航去程</td><td>NT$ 13,558</td><td>我</td><td>共同／各半</td></tr>
+<tr><td>星宇回程</td><td>NT$ 11,051 × 2</td><td>各自</td><td>各自負擔</td></tr>
+<tr><td>租車</td><td>NT$ 16,836</td><td>我</td><td>共同／各半</td></tr>
+<tr><td>We Hotel</td><td>NT$ 15,707</td><td>我</td><td>共同／各半</td></tr>
+<tr><td>12/21–12/24 札幌住宿</td><td>NT$ 12,948</td><td>孫寶</td><td>共同／各半</td></tr>
+</tbody></table></div></section>
+
 <section id="plan"><h2>🕐 每日行程</h2>
 <div class="card"><h2>Day 1｜12/21 新千歲 → 札幌</h2><div class="route">CTS 10:55 → 租車 → 白色戀人公園 → 北海道神宮 → 大通 → 狸小路</div><div class="item"><span class="time">10:55</span>抵達新千歲、入境取行李</div><div class="item"><span class="time">11:40</span>租車、確認雪胎／車況</div><div class="item"><span class="time">14:30</span>白色戀人公園</div><div class="item"><span class="time">16:20</span>北海道神宮</div><div class="item"><span class="time">17:40</span>大通公園</div><div class="item"><span class="time">19:10</span>狸小路晚餐／採買</div></div>
 <div class="card"><h2>Day 2｜12/22 小樽</h2><div class="route">札幌 → 船見坂 → 小樽運河 → 堺町／童話十字路口 → 天狗山 → 札幌</div><div class="item"><span class="time">09:45</span>船見坂</div><div class="item"><span class="time">10:30</span>小樽運河、堺町</div><div class="item"><span class="time">13:30</span>午餐</div><div class="item"><span class="time">16:00</span>天狗山，視能見度決定</div><div class="item"><span class="time">19:00</span>回札幌</div></div>
@@ -35,17 +51,31 @@
 <section class="card"><h2>🧤 冬季必備</h2><div>暖暖包、防水雪靴、防滑鞋底、手套、帽子、脖圍、行動電源；取車時確認雪胎、雪刷、刮雪板、玻璃清潔用品。</div></section>
 </main>
 <script>
-const initial=[["虎航去程",13558,"已支付"],["星宇回程",11051,"已支付"],["租車",16836,"已支付"],["12/21–12/24 札幌住宿",12948,"已支付"],["12/24–12/25 We Hotel",15707,"已支付"],["12/25–12/27 函館住宿",0,"尚未填"],["油錢",0,"尚未填"],["ETC",0,"尚未填"],["停車費",0,"尚未填"],["雪地摩托車",0,"尚未填"],["景點／纜車／門票",0,"尚未填"],["餐費",0,"尚未填"],["其他",0,"尚未填"]];
+const initial=[["虎航去程",13558,"已支付"],["星宇回程（各自負擔）",11051,"已支付"],["租車",16836,"已支付"],["12/21–12/24 札幌住宿",12948,"已支付"],["12/24–12/25 We Hotel",15707,"已支付"],["12/25–12/27 函館住宿",0,"尚未填"],["油錢",0,"尚未填"],["ETC",0,"尚未填"],["停車費",0,"尚未填"],["雪地摩托車",0,"尚未填"],["景點／纜車／門票",0,"尚未填"],["餐費",0,"尚未填"],["其他",0,"尚未填"]];
 const taskList=["確認CTS 10:55與租車","確認雪胎／車況","準備冬季用品","Day1白色戀人公園","Day1北海道神宮","Day1大通／狸小路","Day2船見坂","Day2小樽運河＋堺町","Day2天狗山（天氣允許）","Day3二條市場","Day3北海道廳＋札幌站","Day3藻岩山（天氣允許）","Day4登別地獄谷","Day4熊牧場","Day4羊蹄山拍照（天氣允許）","Day4抵達洞爺湖","Day5雪地摩托車","Day5金森紅磚倉庫","Day5八幡坂","Day5函館山／備案","Day6函館朝市","Day6熱帶植物園","Day6五稜郭","Day6冬季燈飾","Day7 11:00退房","Day7加油＋ETC＋清空車內","Day7 14:00前還車","每天確認道路與能見度","確認住宿導航","確認eSIM／行動電源","確認信用卡＋日圓"];
 let costs=JSON.parse(localStorage.getItem("hokkaidoCosts")||"null")||initial.map(x=>({name:x[0],total:x[1],status:x[2]}));
 let done=JSON.parse(localStorage.getItem("hokkaidoTasks")||"null")||Array(taskList.length).fill(false);
 const yen=n=>"NT$ "+new Intl.NumberFormat("zh-TW").format(Math.round(n||0));
 function render(){const box=document.getElementById("costs");box.innerHTML="";costs.forEach((c,i)=>{const tr=document.createElement("tr");tr.innerHTML='<td><input value="'+esc(c.name)+'" onchange="costs['+i+'].name=this.value;save()"></td><td><input type="number" min="0" step="1" value="'+(Number(c.total)||0)+'" onchange="costs['+i+'].total=Math.max(0,Number(this.value)||0);save()"></td><td class="desktop">'+yen((Number(c.total)||0)/2)+'</td><td><select onchange="costs['+i+'].status=this.value;save()"><option '+(c.status==="已支付"?"selected":"")+'>已支付</option><option '+(c.status==="尚未填"?"selected":"")+'>尚未填</option><option '+(c.status==="預估"?"selected":"")+'>預估</option></select></td><td><button class="btn danger" onclick="delCost('+i+')">刪除</button></td>';box.appendChild(tr)});const total=costs.reduce((a,c)=>a+(Number(c.total)||0),0),pending=costs.filter(c=>c.status!=="已支付").reduce((a,c)=>a+(Number(c.total)||0),0);document.getElementById("total").textContent=yen(total);document.getElementById("person").textContent=yen(total/2);document.getElementById("pending").textContent=yen(pending)}
 function esc(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function save(){localStorage.setItem("hokkaidoCosts",JSON.stringify(costs));render()}
+function save(){localStorage.setItem("hokkaidoCosts",JSON.stringify(costs));render();renderSettlement()}
 function addCost(){costs.push({name:"新增預算項目",total:0,status:"尚未填"});save();setTimeout(()=>{const a=document.querySelectorAll("#costs input");a[a.length-2]?.focus()},30)}
 function delCost(i){if(confirm("確定刪除「"+costs[i].name+"」？")){costs.splice(i,1);save()}}
 function resetData(){if(confirm("恢復初始預算與任務？")){localStorage.removeItem("hokkaidoCosts");localStorage.removeItem("hokkaidoTasks");costs=initial.map(x=>({name:x[0],total:x[1],status:x[2]}));done=Array(taskList.length).fill(false);render();renderTasks()}}
 function renderTasks(){const b=document.getElementById("tasksBox");b.innerHTML="";taskList.forEach((t,i)=>{const l=document.createElement("label");l.style.display="block";l.style.padding="7px 0";l.innerHTML='<input type="checkbox" style="width:22px;height:22px;vertical-align:middle;margin-right:8px" '+(done[i]?"checked":"")+' onchange="done['+i+']=this.checked;localStorage.setItem(\'hokkaidoTasks\',JSON.stringify(done));renderTasks()"> '+t;b.appendChild(l)});const n=done.filter(Boolean).length;document.getElementById("taskTotal").textContent=taskList.length;document.getElementById("taskDone").textContent=n;document.getElementById("taskPct").textContent=Math.round(n/taskList.length*100)+"%"}
-render();renderTasks();
+function renderSettlement(){
+  const me=13558+16836+15707+11051;
+  const sb=12948+11051;
+  const shared=13558+16836+15707+12948;
+  const half=shared/2;
+  document.getElementById("mePaid").textContent=yen(me);
+  document.getElementById("sbPaid").textContent=yen(sb);
+  document.getElementById("sharedHalf").textContent=yen(half);
+  const diff=me-half-(sb-half);
+  const box=document.getElementById("settlementText");
+  if(diff>0){box.innerHTML="<b>結算結果：孫寶應付給我 "+yen(diff)+"</b><br>星宇 11,051 元已視為各自負擔，不互相找補。";}
+  else if(diff<0){box.innerHTML="<b>結算結果：我應付給孫寶 "+yen(-diff)+"</b><br>星宇 11,051 元已視為各自負擔，不互相找補。";}
+  else{box.innerHTML="<b>結算結果：目前剛好平均，不需互相轉帳。</b>";}
+}
+render();renderTasks();renderSettlement();
 </script></body></html>
