@@ -75,7 +75,10 @@ function renderSettlement(){
   const sb=12948+11051;
   const shared=13558+16836+15707+12948;
   const half=shared/2;
-  const baseDebt=(me-half)-(sb-half);
+  // 星宇 11,051 元是各自負擔，不列入互相找補；只計算共同支出的超額付款
+  const meShared=13558+16836+15707;
+  const sbShared=12948;
+  const baseDebt=meShared-half;
   const adjustments=JSON.parse(localStorage.getItem("hokkaidoAdjustments")||"[]");
   const sbOffset=adjustments.filter(x=>x.payer==="孫寶").reduce((a,x)=>a+(Number(x.amount)||0),0);
   const meOffset=adjustments.filter(x=>x.payer==="我").reduce((a,x)=>a+(Number(x.amount)||0),0);
