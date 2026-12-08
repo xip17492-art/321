@@ -17,26 +17,24 @@
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" onclick="addCost()">＋新增項目</button><button class="btn" onclick="save()">💾儲存</button><button class="btn" onclick="resetData()">↺恢復初始</button></div>
 <p class="muted">金額欄位可直接點擊輸入；資料會保存在這支 iPhone 的 Safari。建議用 Safari 網址開啟，不要用「檔案」預覽。</p></section>
 
-<section id="settlement" class="card"><h2>💰 兩人即時結算｜當地可直接補記</h2>
+<section id="settlement" class="card"><h2>💰 兩人即時結算｜目前誰支付多少</h2>
 <div class="grid">
-<div><div class="muted">目前孫寶還欠我</div><div id="balance" class="stat">NT$ 0</div></div>
-<div><div class="muted">我目前已付</div><div id="mePaid" class="stat">NT$ 0</div></div>
-<div><div class="muted">孫寶目前已付</div><div id="sbPaid" class="stat">NT$ 0</div></div>
+<div><div class="muted">我目前已支付</div><div id="mePaid" class="stat">NT$ 0</div></div>
+<div><div class="muted">孫寶目前已支付</div><div id="sbPaid" class="stat">NT$ 0</div></div>
+<div><div class="muted">共同支出合計</div><div id="sharedPaid" class="stat">NT$ 0</div></div>
 </div>
-<div id="settlementText" class="good" style="margin-top:12px">計算中…</div>
-<p class="muted">基準：共同支出兩人平均；星宇回程 11,051 元各自負擔。你們到北海道後，如果孫寶再請你吃飯、代你付款，直接在下面新增一筆「抵債」金額，就會自動扣掉他欠你的金額。</p>
-<div style="overflow:auto;margin-top:12px"><table><thead><tr><th>項目</th><th>金額</th><th>誰付款</th><th>用途</th><th>刪除</th></tr></thead><tbody>
-<tr><td>虎航去程</td><td>NT$ 13,558</td><td>我</td><td>共同／各半</td><td>—</td></tr>
-<tr><td>星宇回程</td><td>NT$ 11,051 × 2</td><td>各自</td><td>各自負擔</td><td>—</td></tr>
-<tr><td>租車</td><td>NT$ 16,836</td><td>我</td><td>共同／各半</td><td>—</td></tr>
-<tr><td>We Hotel</td><td>NT$ 15,707</td><td>我</td><td>共同／各半</td><td>—</td></tr>
-<tr><td>12/21–12/24 札幌住宿</td><td>NT$ 12,948</td><td>孫寶</td><td>共同／各半</td><td>—</td></tr>
+<div style="overflow:auto;margin-top:12px"><table><thead><tr><th>項目</th><th>金額</th><th>付款人</th><th>用途</th></tr></thead><tbody>
+<tr><td>虎航去程</td><td>NT$ 13,558</td><td>我</td><td>共同</td></tr>
+<tr><td>星宇回程</td><td>NT$ 11,051 × 2</td><td>各自</td><td>各自負擔</td></tr>
+<tr><td>租車</td><td>NT$ 16,836</td><td>我</td><td>共同</td></tr>
+<tr><td>We Hotel</td><td>NT$ 15,707</td><td>我</td><td>共同</td></tr>
+<tr><td>12/21–12/24 札幌住宿</td><td>NT$ 12,948</td><td>孫寶</td><td>共同</td></tr>
 </tbody></table></div>
 <div style="margin-top:16px;padding:12px;background:#f7f9fc;border-radius:12px">
-<b>🍜 當地新增「請客／代付抵債」</b>
-<div class="muted">例如：孫寶請你吃飯 NT$1,200 → 欠款直接減少 NT$1,200。</div>
+<b>🍜 新增支付紀錄</b>
+<div class="muted">之後誰支付多少，直接新增一筆；系統會自動累計兩人的支付金額。</div>
 <div id="adjustments" style="margin-top:10px"></div>
-<button class="btn" onclick="addAdjustment()">＋新增一筆當地抵債</button>
+<button class="btn" onclick="addAdjustment()">＋新增支付</button>
 </div>
 </section>
 
@@ -71,25 +69,14 @@ function delCost(i){if(confirm("確定刪除「"+costs[i].name+"」？")){costs.
 function resetData(){if(confirm("恢復初始預算與任務？")){localStorage.removeItem("hokkaidoCosts");localStorage.removeItem("hokkaidoTasks");costs=initial.map(x=>({name:x[0],total:x[1],status:x[2]}));done=Array(taskList.length).fill(false);render();renderTasks()}}
 function renderTasks(){const b=document.getElementById("tasksBox");b.innerHTML="";taskList.forEach((t,i)=>{const l=document.createElement("label");l.style.display="block";l.style.padding="7px 0";l.innerHTML='<input type="checkbox" style="width:22px;height:22px;vertical-align:middle;margin-right:8px" '+(done[i]?"checked":"")+' onchange="done['+i+']=this.checked;localStorage.setItem(\'hokkaidoTasks\',JSON.stringify(done));renderTasks()"> '+t;b.appendChild(l)});const n=done.filter(Boolean).length;document.getElementById("taskTotal").textContent=taskList.length;document.getElementById("taskDone").textContent=n;document.getElementById("taskPct").textContent=Math.round(n/taskList.length*100)+"%"}
 function renderSettlement(){
-  const me=13558+16836+15707;
-  const sb=12948;
-  const shared=13558+16836+15707+12948;
-  const half=shared/2;
-  // 星宇 11,051 元是各自負擔，不列入互相找補；只計算共同支出的超額付款
-  const meShared=13558+16836+15707;
-  const sbShared=12948;
-  const baseDebt=meShared-half;
+  const meBase=13558+16836+15707;
+  const sbBase=12948;
   const adjustments=JSON.parse(localStorage.getItem("hokkaidoAdjustments")||"[]");
-  const sbOffset=adjustments.filter(x=>x.payer==="孫寶").reduce((a,x)=>a+(Number(x.amount)||0),0);
-  const meOffset=adjustments.filter(x=>x.payer==="我").reduce((a,x)=>a+(Number(x.amount)||0),0);
-  const debt=baseDebt-sbOffset+meOffset;
-  document.getElementById("mePaid").textContent=yen(me);
-  document.getElementById("sbPaid").textContent=yen(sb);
-  document.getElementById("balance").textContent=yen(Math.max(debt,0));
-  const box=document.getElementById("settlementText");
-  if(debt>0){box.innerHTML="<b>目前結算：孫寶還要付我 "+yen(debt)+"</b><br>之後每次孫寶請客／代付，填入下方「當地抵債」，系統會自動扣除。";}
-  else if(debt<0){box.innerHTML="<b>目前結算：我還要付孫寶 "+yen(-debt)+"</b><br>已把當地抵債一併計入。";}
-  else{box.innerHTML="<b>目前結算：已完全打平，不需再轉帳。</b>";}
+  const meAdj=adjustments.filter(x=>x.payer==="我").reduce((a,x)=>a+(Number(x.amount)||0),0);
+  const sbAdj=adjustments.filter(x=>x.payer==="孫寶").reduce((a,x)=>a+(Number(x.amount)||0),0);
+  document.getElementById("mePaid").textContent=yen(meBase+meAdj);
+  document.getElementById("sbPaid").textContent=yen(sbBase+sbAdj);
+  document.getElementById("sharedPaid").textContent=yen(meBase+sbBase+meAdj+sbAdj);
   renderAdjustments();
 }
 function renderAdjustments(){
@@ -101,7 +88,7 @@ function renderAdjustments(){
     box.appendChild(row);
   });
 }
-function addAdjustment(){const a=JSON.parse(localStorage.getItem("hokkaidoAdjustments")||"[]");a.push({name:"當地請客／代付",amount:0,payer:"孫寶"});localStorage.setItem("hokkaidoAdjustments",JSON.stringify(a));renderSettlement();}
+function addAdjustment(){const a=JSON.parse(localStorage.getItem("hokkaidoAdjustments")||"[]");a.push({name:"新增支付",amount:0,payer:"我"});localStorage.setItem("hokkaidoAdjustments",JSON.stringify(a));renderSettlement();}
 function updateAdjustment(i,k,v){const a=JSON.parse(localStorage.getItem("hokkaidoAdjustments")||"[]");a[i][k]=k==="amount"?Math.max(0,Number(v)||0):v;localStorage.setItem("hokkaidoAdjustments",JSON.stringify(a));renderSettlement();}
 function deleteAdjustment(i){const a=JSON.parse(localStorage.getItem("hokkaidoAdjustments")||"[]");a.splice(i,1);localStorage.setItem("hokkaidoAdjustments",JSON.stringify(a));renderSettlement();}
 render();renderTasks();renderSettlement();
