@@ -1,4 +1,5 @@
 name: Deploy Hokkaido Page
+# Hokkaido itinerary Google Maps links
 
 on:
   push:
