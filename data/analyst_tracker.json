@@ -4858,6 +4858,27 @@
       "codes": [],
       "article_date": "2026-12-09",
       "results": []
+    },
+    {
+      "title": "台積電「沒理由不看好」！2027 本益比不到 30 倍，分析師陳慧明點 PCB、光通訊 AI 供應鏈【2027投資趨勢】 - 永豐金證券",
+      "url": "https://news.google.com/rss/articles/CBMiogRBVV95cUxQNnhNQS1LMktBUlRqdkFxSDFGSFF2RXgxR1h6OUdvblJlZFdxUFVneW1QaG95T1FtUk9pbTJ4Yi1iU0Z2N1o0d1d4LVlTVGQtekNtLU9mVzJZaGpDRENUWGZSMDJOR2dXV2tqbkxUNDNINUtDWkUxTXBxYzJ1UlNLa3hxUG1lN0FGalczVzlNdnhlNkI0QjdnV0FCcGt6SFFYdVlvcnBnRjZweEZoczZ0ZTVaZ3BEeUMyN1BXa3pERDRESVVMc01PWUtCT1ltdzM2RDRMenBiNHFSRUFQRU9wUVZsZGowVUNRbFJCdXBsSHRmWGVCMUdKNlpnbEdtZ0RYbFhYSHRoODR3THJKWElPUGZveVg5d08zTkJBM1cwb3FTOHBMOW0yRno0bExDOGZHOVVhSjM3Z1d5YzEweXM2b1RHb0ctcTdXXzkzcnVwYWFJLWxuSDA4X0c1QnE2LVlCLVp4bW5fWVl5VXg1MkRqbnFVQ2ZadjlqLVZpR3c3c0IyV1JITXlxbXBUT2xCU05tQWxTT2t4OEJqTktqd2Q2OHIxMnkwVUNnb0JpOHMyNkhiZWx3ODcxZGktOU1ZRUdIOVZkNWNLbFpLd3FYelVZMnNoRFhkX24yeVFTSC0xVWp3WDJFUFE1Q1V3dDRFajBjMS1ZS2dYc0hyRDNILTBWamtjWmdkUV9Id1B4Z0FhVUpIdHlxa1RjRWtTSlFEczZTY1E?oc=5",
+      "published": "Wed, 09 Dec 2026 05:42:58 GMT",
+      "analyst": "陳慧明點",
+      "codes": [
+        "2027",
+        "2027"
+      ],
+      "article_date": "2026-12-09",
+      "results": []
+    },
+    {
+      "title": "台股可以買了嗎？ 分析師點名必買這8檔 - udn",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5Fbmgzejk0MzlOU3c0S1RiZVdUYkdrMmJiektVSy1LWFA4ZDQ3bURON3RLN1VlX1N1THhEaFpoTlhOWWp3VFRXZ0pUekxFUlhu0gFWQVVfeXFMT0dzbjNSM2l2U3NwajZtMklkY1Z6aDVscjk2NTNXQUxjQkVPNlNtdW5ocmpkUU1TWThoLXQyWkZvVDZaSGJYaURmRnpZOFl3RE9kdWE0Y3c?oc=5",
+      "published": "Fri, 27 Nov 2026 08:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-11-27",
+      "results": []
     }
   ],
   "analysts": {
@@ -5310,8 +5331,19 @@
       "stocks": {},
       "win_rate": null,
       "confidence": "樣本不足"
+    },
+    "陳慧明點": {
+      "recommendations": 2,
+      "measurable": 0,
+      "wins": 0,
+      "avg_return": null,
+      "stocks": {
+        "2027": 2
+      },
+      "win_rate": null,
+      "confidence": "樣本不足"
     }
   },
-  "last_scan": "2026-12-10T01:02+00:00",
+  "last_scan": "2026-12-11T03:35+00:00",
   "method": "僅接受明確可辨識的分析師姓名＋存在於當期股票資料的4位代號；以文章日期後第3個交易日收盤相對報酬計算，未完成T+3不計入勝率。"
 }
