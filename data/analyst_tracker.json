@@ -4879,6 +4879,53 @@
       "codes": [],
       "article_date": "2026-11-27",
       "results": []
+    },
+    {
+      "title": "【即時新聞】2025年分析師推薦股票表現不如預期，投資人需謹慎 - CMoney",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9TaXhjc1lrQWJVLUktMnZJVDExM1o3a1N3N1B5ZThOOXJKb0lEaHNMVlVKV1ZwMVNwRVgyMFNBM1dGT3pEbGtERk9tLS1IWENscGJOSHJmY1NKVU9ncExzZ2twRTk3NDQ?oc=5",
+      "published": "Wed, 26 Nov 2025 08:00:00 GMT",
+      "analyst": null,
+      "codes": [
+        "2025"
+      ],
+      "article_date": "2025-11-26",
+      "results": []
+    },
+    {
+      "title": "為何散戶照著分析師報告買股卻慘賠？資深法人交易員點出3關鍵：這樣用才對！ - 風傳媒",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE10Z0doZkVDS0JiM2dReDBlYlZVdFVXRHIyRjZNVjNQaW5xWnF6SVIzTVJDTzhRejVET3RQRnZYVnFmaDcyLVFzV016YTFIMzQ?oc=5",
+      "published": "Sun, 22 May 2022 07:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2022-05-22",
+      "results": []
+    },
+    {
+      "title": "「隔日沖」2年撈5千萬　2股市名嘴與金主涉炒股不起訴 - ETtoday新聞雲",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE55SVA2WXM5ZFdsQ2habjhoXzVlYVIxMDVYVWJNdC1JbFdfLS1zZVlmT2JzdllaX0t4VEYtZUk4V1ZocDdGNk1fVVZVSTloWGNBR0pzSGthM2M1ZjZ2NVHSAUtBVV95cUxQR3BIdHA3dDIwMU1LWUhDSTY1VWt1NFZadXB0NVViUzZqOHF6eXVvc1JXcVREWC1NQU8zM194Nlp1VjlWU19vaG83N00?oc=5",
+      "published": "Mon, 03 Jul 2023 07:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2023-07-03",
+      "results": []
+    },
+    {
+      "title": "【即時新聞】杜金龍看好內資作帳行情與加碼台積電的最新股市分析，要反轉了？ - CMoney投資網誌",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeGNKWGQtczJXN3lKREdHRWx1amVJcnNHWHJKU0d0ZTZGejFCRldYa2c2Mi1yeE52QlREOWlIOERYYzFremF4VVlKVGVrZHlyRnZZXzJxQndRc2RXM2cyQkUzXzY3TFFzUU9BZEpSV3kxWkdYV2VhWGgzVTNBVXAzSWIxMkFKbkVWVF9JSFNvNC0?oc=5",
+      "published": "Fri, 11 Dec 2026 02:55:49 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-12-11",
+      "results": []
+    },
+    {
+      "title": "記憶體還能噴？高盛分析師看好韓股潛在漲幅 - Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxNMDNiOGlDRUUtelFBdTRwcDhfeko4RzFydkU0dTJmMDQ5TzdDVXY2VElKREdxdnFLQWFnSS1PMTZ4QTRhSjJkQ2JBc3RHMHFsMHoyRGl0OVp1VmM4UVpTdWd2UmpKR3o1UkxMVEtLR3hUc0xxRUhzRmZ5RVczcHdndHRwSzJlZ0FSbFYwMHdFSGpGb05objByNnl4WEpmRDN0d0E0VUdYRHVvb1VSTkJ3OTlSNG9pT1E1TUJSWEpnSXh0NWxYMGJRcG9yLVBwNV9aa0VYX2FXalJiaEZqWkxhUjcxTmw0N09kYU85Y3UzMG5xOFY2QzlUY1BYUzJYbkMwMUV5UV85SWstVUl5aGgtV2h0M1R1SEo3eFFMNmhXWndScFhLdUdsRVJKV0U3T0FpM3o1bHZyYUM?oc=5",
+      "published": "Mon, 07 Sep 2026 07:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-09-07",
+      "results": []
     }
   ],
   "analysts": {
@@ -5344,6 +5391,6 @@
       "confidence": "樣本不足"
     }
   },
-  "last_scan": "2026-12-11T03:35+00:00",
+  "last_scan": "2026-12-12T03:30+00:00",
   "method": "僅接受明確可辨識的分析師姓名＋存在於當期股票資料的4位代號；以文章日期後第3個交易日收盤相對報酬計算，未完成T+3不計入勝率。"
 }
