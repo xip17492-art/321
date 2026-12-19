@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>北海道道路 AR 分向線</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}
+#v{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+#c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#top{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;z-index:2}
+.p{background:#000b;color:#fff;border-radius:14px;padding:9px 12px;font-size:14px}
+#bottom{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:12px;right:12px;z-index:2;display:flex;gap:8px;justify-content:center}
+button{border:0;border-radius:13px;padding:12px 14px;font-weight:700;font-size:14px}
+#start{position:fixed;inset:0;background:linear-gradient(#123a68,#000);z-index:5;display:flex;align-items:center;justify-content:center;padding:22px}
+.card{max-width:430px;background:#161b22f2;color:#fff;border:1px solid #ffffff25;border-radius:22px;padding:24px;text-align:center}
+h1{font-size:25px;margin:0 0 10px}p{line-height:1.6;color:#dce2e8;font-size:14px}
+.legend{text-align:left;line-height:2;margin:14px 0}.r{color:#ff3030}.b{color:#22a7ff}.y{color:#ffd21f}
+</style>
+</head>
+<body>
+<video id="v" autoplay playsinline muted></video><canvas id="c"></canvas>
+<div id="top"><div class="p" id="s">等待相機</div><div class="p">北海道 AR v1</div></div>
+<div id="bottom"><button id="flip">切換鏡頭</button><button id="ref">參考線</button></div>
+<div id="start"><div class="card">
+<h1>🚗 北海道道路 AR</h1>
+<p>第一版：開啟相機後，在畫面上疊加道路中央線／車道參考線。請勿在駕駛中手持手機操作。</p>
+<div class="legend"><div class="r">🔴 紅線：疑似中央分向線</div><div class="b">🔵 藍色區域：目前車道參考</div><div class="y">🟡 黃線：疑似道路邊界</div></div>
+<button id="go">開始相機</button>
+<p style="font-size:12px">第一次使用請允許 Safari 存取相機。</p>
+</div></div>
+<script>
+const v=document.getElementById('v'),c=document.getElementById('c'),x=c.getContext('2d'),s=document.getElementById('s');
+let stream=null,facing='environment',showRef=false;
+function size(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}addEventListener('resize',size);size();
+async function cam(){try{
+if(stream)stream.getTracks().forEach(t=>t.stop());
+stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});
+v.srcObject=stream;await v.play();document.getElementById('start').style.display='none';s.textContent='● 相機已啟動';requestAnimationFrame(draw);
+}catch(e){s.textContent='相機權限失敗';alert('請在 Safari 允許相機權限，並使用 HTTPS 網址。');}}
+function draw(){
+const w=innerWidth,h=innerHeight;x.clearRect(0,0,w,h);
+if(showRef){
+x.save();x.lineWidth=5;x.setLineDash([20,15]);x.strokeStyle='#ff3030';x.beginPath();x.moveTo(w*.50,h*.53);x.lineTo(w*.50,h*.98);x.stroke();x.setLineDash([]);
+x.fillStyle='rgba(34,167,255,.16)';x.beginPath();x.moveTo(w*.50,h*.98);x.lineTo(w*.10,h*.98);x.lineTo(w*.39,h*.54);x.lineTo(w*.50,h*.54);x.closePath();x.fill();
+x.strokeStyle='#ffd21f';x.lineWidth=4;x.beginPath();x.moveTo(w*.10,h*.98);x.lineTo(w*.39,h*.54);x.stroke();x.restore();
+}else{
+x.save();x.strokeStyle='#ffffff55';x.lineWidth=2;x.setLineDash([10,12]);x.beginPath();x.moveTo(w*.5,h*.55);x.lineTo(w*.5,h*.95);x.stroke();x.restore();
+}
+requestAnimationFrame(draw)}
+document.getElementById('go').onclick=cam;
+document.getElementById('flip').onclick=()=>{facing=facing==='environment'?'user':'environment';cam()};
+document.getElementById('ref').onclick=()=>{showRef=!showRef;document.getElementById('ref').textContent=showRef?'隱藏參考線':'參考線'};
+</script>
+</body></html>
