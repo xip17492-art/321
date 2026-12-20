@@ -1,13 +1,25 @@
 {
-  "updated_at":"2026-12-20T00:00:00Z",
-  "risk":"unknown",
-  "trigger_backup":false,
-  "message":"正在等待第一輪每小時道路資料更新。",
-  "recommendation":"優先使用北海道已除雪的高速／主要幹道；出發前再次確認通行規制、吹雪與道路影像。",
-  "backup_reason":"若出現通行止、暴風雪、白茫、結冰限速或預估抵達時間大幅增加，系統會建議改用大雪備案。",
-  "sources":[
-    "https://www.hkd.mlit.go.jp/ky/kn/dou_iji/c5c90700000028o4.html",
+  "updated_at": "2026-12-20T19:56:30+00:00",
+  "risk": "low",
+  "trigger_backup": false,
+  "message": "🟢 自動讀取到道路資訊，但沒有偵測到高強度關鍵字；不代表所有路段都暢通。",
+  "recommendation": "若目前路線出現通行止、白茫、路面結冰或預估時間大幅增加，立即停止硬開並切換大雪備案；不要為了趕行程改走未除雪小路。",
+  "backup_reason": "高風險時優先啟用大雪備案；中風險時先查看道路影像、限速與預估時間；無法判讀時以官方即時地圖為準。",
+  "previous_risk": "unknown",
+  "source_health": "🟢 國道道路情報來源可自動讀取（關鍵字判讀）；仍以官方地圖／影像為最終準則。",
+  "source_http": {
+    "road_info": "200",
+    "drivetraffic": "200",
+    "northern": "200"
+  },
+  "metrics": {
+    "stop_keywords": 0,
+    "snow_keywords": 0,
+    "freeze_keywords": 0
+  },
+  "sources": [
+    "https://northern-road.ceri.go.jp/navi/",
     "https://www.drivetraffic.jp/?area=01&lv=11&t=r&tab=map",
-    "https://northern-road.ceri.go.jp/navi/"
+    "https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/"
   ]
 }
