@@ -1,0 +1,16 @@
+name: Temporary Push Test
+on:
+  push:
+    paths:
+      - '.github/workflows/push-test.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send ntfy test
+        env:
+          NTFY_TOPIC: "hokkaido-321-9f7c2a4e6b8d1c5a0e3f7b9d2c6a8e1"
+        run: |
+          curl -fsS -X POST             -H "Title: ❄️ 北海道 App Push 測試"             -H "Priority: high"             -H "Tags: white_check_mark,snowflake"             -H "Click: https://xip17492-art.github.io/321/hokkaido.html"             --data-binary "✅ Push 測試成功！北海道 App → GitHub → ntfy → iPhone 通知鏈路正常。"             "https://ntfy.sh/$NTFY_TOPIC"
