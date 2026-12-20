@@ -15,55 +15,76 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Fetch official road pages
+      - name: Fetch road information sources
         run: |
-          set -e
+          set +e
           mkdir -p .road-cache
-          curl -L --max-time 30 -A "Mozilla/5.0" "https://www.hkd.mlit.go.jp/ky/kn/dou_iji/c5c90700000028o4.html" -o .road-cache/hokkaido.html || true
-          curl -L --max-time 30 -A "Mozilla/5.0" "https://www.drivetraffic.jp/?area=01&lv=11&t=r&tab=map" -o .road-cache/drivetraffic.html || true
-          curl -L --max-time 30 -A "Mozilla/5.0" "https://northern-road.ceri.go.jp/navi/" -o .road-cache/northern.html || true
+          curl -L --max-time 30 -A "Mozilla/5.0" "https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/" -o .road-cache/road-info.html -w "%{http_code}" > .road-cache/road-info.status
+          curl -L --max-time 30 -A "Mozilla/5.0" "https://www.drivetraffic.jp/?area=01&lv=11&t=r&tab=map" -o .road-cache/drivetraffic.html -w "%{http_code}" > .road-cache/drivetraffic.status
+          curl -L --max-time 30 -A "Mozilla/5.0" "https://northern-road.ceri.go.jp/navi/" -o .road-cache/northern.html -w "%{http_code}" > .road-cache/northern.status
 
-      - name: Build hourly status
+      - name: Build conservative hourly status
         run: |
           python3 - <<'PY'
           import json, re, datetime, pathlib
-          files=pathlib.Path('.road-cache')
-          previous_risk='unknown'
-          try:
-              previous_risk=json.load(open('road_status.json')).get('risk','unknown')
+
+          root=pathlib.Path('.road-cache')
+          def status(name):
+              try: return (root/(name+'.status')).read_text().strip()[-3:]
+              except: return '000'
+
+          def read(name):
+              p=root/(name+'.html')
+              try: return p.read_text(errors='ignore')
+              except: return ''
+
+          direct=read('road-info')
+          drive=read('drivetraffic')
+          northern=read('northern')
+          direct_ok=status('road-info') == '200'
+
+          previous={}
+          try: previous=json.load(open('road_status.json'))
           except: pass
-          text=''
-          for p in files.glob('*.html'):
-              try: text += '\n' + p.read_text(errors='ignore')
-              except: pass
-          # Conservative keyword scoring. The app still links to the official live maps.
-          stop=len(re.findall(r'通行止|通行止め|通行規制',text))
-          snow=len(re.findall(r'吹雪|暴風雪|大雪|視界不良|ホワイトアウト',text))
-          freeze=len(re.findall(r'凍結|路面凍結|50km/h|５０km/h|50キロ',text))
-          if stop >= 3 or snow >= 4:
-              risk='high'
-          elif stop >= 1 or snow >= 1 or freeze >= 2:
-              risk='medium'
+          previous_risk=previous.get('risk','unknown')
+
+          # IMPORTANT: never infer "safe" from a generic landing page.
+          # Only score the direct national road-information page when it is actually reachable.
+          if direct_ok and direct:
+              stop=len(re.findall(r'通行止|通行止め|通行規制',direct))
+              snow=len(re.findall(r'吹雪|暴風雪|大雪|視界不良|ホワイトアウト',direct))
+              freeze=len(re.findall(r'凍結|路面凍結|50km/h|５０km/h|50キロ',direct))
+              if stop >= 3 or snow >= 4: risk='high'
+              elif stop >= 1 or snow >= 1 or freeze >= 2: risk='medium'
+              else: risk='low'
+              source_health='🟢 國道道路情報來源可自動讀取（關鍵字判讀）；仍以官方地圖／影像為最終準則。'
+              message={
+                'high':'🚨 官方道路資料出現通行規制／大雪關鍵訊息，請立即查看道路影像並考慮大雪備案。',
+                'medium':'🟠 官方道路資料偵測到冬季道路風險訊息，請查看道路影像、限速與通行規制。',
+                'low':'🟢 自動讀取到道路資訊，但沒有偵測到高強度關鍵字；不代表所有路段都暢通。'
+              }[risk]
           else:
-              risk='low'
+              risk='unknown'
+              stop=snow=freeze=0
+              source_health='⚪ 官方即時道路資料拒絕／無法被 GitHub Actions 自動讀取；系統不猜測風險，請直接查看官方道路地圖。'
+              message='⚪ 自動道路資料目前無法可靠判讀，未將路況誤判為安全或危險。請開啟官方道路地圖確認。'
+
           now=datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
-          msg={
-            'high':'⚠️ 官方道路資料出現通行規制／大雪關鍵訊息，請先檢查大雪備案與道路影像。',
-            'medium':'🟠 偵測到冬季道路風險（降雪／凍結／規制訊息），建議放慢並優先主要道路。',
-            'low':'🟢 目前未偵測到高強度警報關鍵字；仍請以官方即時道路影像與規制為準。'
-          }[risk]
           data={
             'updated_at':now,'risk':risk,'trigger_backup':risk=='high',
-            'message':msg,
-            'recommendation':'若目前路線出現通行止或白茫，立即停止前進並查看備案；不要為了趕行程改走未除雪小路。',
-            'backup_reason':'高風險時優先啟用大雪備案；中風險時先查看道路影像、限速與預估時間。',
-            'previous_risk':previous_risk,'metrics':{'stop_keywords':stop,'snow_keywords':snow,'freeze_keywords':freeze},
-            'sources':['https://www.hkd.mlit.go.jp/ky/kn/dou_iji/c5c90700000028o4.html','https://www.drivetraffic.jp/?area=01&lv=11&t=r&tab=map','https://northern-road.ceri.go.jp/navi/']
+            'message':message,
+            'recommendation':'若目前路線出現通行止、白茫、路面結冰或預估時間大幅增加，立即停止硬開並切換大雪備案；不要為了趕行程改走未除雪小路。',
+            'backup_reason':'高風險時優先啟用大雪備案；中風險時先查看道路影像、限速與預估時間；無法判讀時以官方即時地圖為準。',
+            'previous_risk':previous_risk,
+            'source_health':source_health,
+            'source_http':{'road_info':status('road-info'),'drivetraffic':status('drivetraffic'),'northern':status('northern')},
+            'metrics':{'stop_keywords':stop,'snow_keywords':snow,'freeze_keywords':freeze},
+            'sources':['https://northern-road.ceri.go.jp/navi/','https://www.drivetraffic.jp/?area=01&lv=11&t=r&tab=map','https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/']
           }
           pathlib.Path('road_status.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
           PY
 
-      - name: Send Push notification for medium/high risk
+      - name: Send Push notification for new medium/high risk
         if: success()
         env:
           NTFY_TOPIC: "hokkaido-321-9f7c2a4e6b8d1c5a0e3f7b9d2c6a8e1"
@@ -76,8 +97,18 @@ jobs:
               print('No new push needed; risk=',risk,'previous=',d.get('previous_risk'))
               raise SystemExit(0)
           title='🚨 北海道大雪／道路風險' if risk=='high' else '🟠 北海道冬季道路提醒'
-          body=d.get('message','請查看北海道道路狀況')+'\\n'+d.get('recommendation','')
-          req=urllib.request.Request('https://ntfy.sh/'+os.environ['NTFY_TOPIC'],data=body.encode('utf-8'),method='POST',headers={'Title':title,'Priority':'high' if risk=='high' else 'default','Tags':'snowflake,warning','Click':'https://xip17492-art.github.io/321/hokkaido.html'})
+          body=d.get('message','請查看北海道道路狀況')+'\n'+d.get('recommendation','')
+          req=urllib.request.Request(
+              'https://ntfy.sh/'+os.environ['NTFY_TOPIC'],
+              data=body.encode('utf-8'),
+              method='POST',
+              headers={
+                  'Title':title,
+                  'Priority':'high' if risk=='high' else 'default',
+                  'Tags':'snowflake,warning',
+                  'Click':'https://xip17492-art.github.io/321/hokkaido.html'
+              }
+          )
           urllib.request.urlopen(req,timeout=20).read()
           print('Push sent:',risk)
           PY
