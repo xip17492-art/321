@@ -487,7 +487,7 @@ window.addEventListener('load',()=>{
    const p=document.createElement('button');p.className='btn';p.textContent='📲 開啟手機 Push';p.onclick=openPushSetup;a.appendChild(p);
  }
 });
-<script>
+
 (function(){
   const sections=['control','plan','weather','parking','budget','shopping','tasks','emergency','dailycheck','settlement','roadAR'];
   const sectionSet=new Set(sections);
@@ -517,12 +517,10 @@ window.addEventListener('load',()=>{
   }));
   // The snow backup button should open the emergency view, not scroll into a hidden section.
   window.openSnowPlan=window.openSnowPlan||function(){showView('emergency')};
-  document.addEventListener('DOMContentLoaded',()=>{
-    showView('control');
-    setDay(currentDay);
-  });
+  showView('control');
+  setDay(currentDay);
 })();
-</script></script><div class="mobileBottom" id="mobileBottom">
+</script><div class="mobileBottom" id="mobileBottom">
 <button data-view="control" class="active"><b>🚗</b>首頁</button>
 <button data-view="plan"><b>📅</b>行程</button>
 <button data-view="weather"><b>🌨️</b>天氣</button>
