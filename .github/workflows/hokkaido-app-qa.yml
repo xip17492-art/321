@@ -1,0 +1,84 @@
+name: Hokkaido App QA
+
+on:
+  push:
+    paths:
+      - 'hokkaido.html'
+      - 'road_status.json'
+      - 'sw.js'
+      - '.github/workflows/hokkaido-road-hourly.yml'
+      - '.github/workflows/hokkaido-app-qa.yml'
+  schedule:
+    - cron: '20 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Validate HTML, IDs, internal links and JSON
+        run: |
+          python3 - <<'PY'
+          import json,re,sys,html
+          from pathlib import Path
+          s=Path('hokkaido.html').read_text(encoding='utf-8')
+          ids=re.findall(r'\bid=["\']([^"\']+)["\']',s)
+          dup=sorted({x for x in ids if ids.count(x)>1})
+          anchors=re.findall(r'href=["\']#([^"\']+)["\']',s)
+          missing=sorted(set(anchors)-set(ids))
+          if dup: raise SystemExit('Duplicate IDs: '+', '.join(dup))
+          if missing: raise SystemExit('Missing internal targets: '+', '.join(missing))
+          if s.count('<script>') != s.count('</script>'):
+              raise SystemExit('Mismatched script tags')
+          json.loads(Path('road_status.json').read_text(encoding='utf-8'))
+          print('HTML structure/IDs/internal links/JSON: OK')
+          PY
+
+      - name: Validate every inline JavaScript block
+        run: |
+          python3 - <<'PY'
+          import re, pathlib, subprocess, tempfile, sys
+          s=pathlib.Path('hokkaido.html').read_text(encoding='utf-8')
+          blocks=re.findall(r'<script>([\s\S]*?)</script>',s)
+          if not blocks: raise SystemExit('No inline JavaScript block found')
+          for i,b in enumerate(blocks,1):
+              p=f'/tmp/hokkaido-{i}.js'
+              pathlib.Path(p).write_text(b,encoding='utf-8')
+              r=subprocess.run(['node','--check',p],capture_output=True,text=True)
+              if r.returncode:
+                  print(r.stderr); raise SystemExit(f'JavaScript syntax error in block {i}')
+          print(f'JavaScript syntax: OK ({len(blocks)} block)')
+          PY
+
+      - name: Check important external URLs
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import re,urllib.request,urllib.error
+          from pathlib import Path
+          s=Path('hokkaido.html').read_text(encoding='utf-8')
+          urls=sorted(set(re.findall(r'https?://[^"\'<>\s]+',s)))
+          bad=[]
+          for u in urls:
+              try:
+                  req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 HokkaidoAppQA'},method='GET')
+                  with urllib.request.urlopen(req,timeout=15) as r:
+                      code=r.status
+                  print(code,u)
+                  if code in (404,410): bad.append((code,u))
+              except urllib.error.HTTPError as e:
+                  print(e.code,u)
+                  if e.code in (404,410): bad.append((e.code,u))
+              except Exception as e:
+                  print('WARN',u,type(e).__name__)
+          if bad:
+              print('Dead links:',bad)
+          else:
+              print('No confirmed 404/410 external links.')
+          PY
