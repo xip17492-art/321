@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-20T19:56:30+00:00",
+  "updated_at": "2026-12-20T23:21:51+00:00",
   "risk": "low",
   "trigger_backup": false,
   "message": "🟢 自動讀取到道路資訊，但沒有偵測到高強度關鍵字；不代表所有路段都暢通。",
   "recommendation": "若目前路線出現通行止、白茫、路面結冰或預估時間大幅增加，立即停止硬開並切換大雪備案；不要為了趕行程改走未除雪小路。",
   "backup_reason": "高風險時優先啟用大雪備案；中風險時先查看道路影像、限速與預估時間；無法判讀時以官方即時地圖為準。",
-  "previous_risk": "unknown",
+  "previous_risk": "low",
   "source_health": "🟢 國道道路情報來源可自動讀取（關鍵字判讀）；仍以官方地圖／影像為最終準則。",
   "source_http": {
     "road_info": "200",
