@@ -232,7 +232,7 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 
 <section id="emergency" class="viewSection card emergency"><h2>🆘 日本自駕緊急資訊</h2><div class="quick">
 <a href="tel:110">🚓 警察 110</a><a href="tel:119">🚑 消防／救護 119</a>
-<a href="tel:#8139">🚗 JAF #8139</a><a href="https://www.google.com/maps/search/?api=1&query=函館市立函館病院" target="_blank" rel="noopener">🏥 函館醫院 Maps</a>
+<a href="tel:%238139">🚗 JAF #8139</a><a href="https://jaf.or.jp/common/call-road-service" target="_blank" rel="noopener">🆘 JAF 線上救援</a><a href="https://www.google.com/maps/search/?api=1&query=%E7%97%85%E9%99%A2" target="_blank" rel="noopener">🏥 附近醫院 Maps</a>
 </div><p class="muted">發生事故先確保人身安全；山區暴風雪不要硬開。</p></section>
 <section id="tasks" class="viewSection card"><h2>☑️ 達成率</h2><div class="grid"><div><div class="muted">總任務</div><div id="taskTotal" class="stat">0</div></div><div><div class="muted">完成</div><div id="taskDone" class="stat">0</div></div><div><div class="muted">完成率</div><div id="taskPct" class="stat">0%</div></div></div><div id="tasksBox" style="margin-top:12px"></div></section>
 <section class="card"><h2>🧤 冬季必備</h2><div>暖暖包、防水雪靴、防滑鞋底、手套、帽子、脖圍、行動電源；取車時確認雪胎、雪刷、刮雪板、玻璃清潔用品。</div></section>
@@ -437,9 +437,10 @@ async function refreshRoadStatus(){
   const d=await r.json();
   const risk=d.risk||'unknown';
   document.getElementById('roadUpdated').textContent=fmtRoadTime(d.updated_at);
-  document.getElementById('roadRisk').textContent=risk==='high'?'🔴 高風險':risk==='medium'?'🟠 中風險':'🟢 目前可行';
+  document.getElementById('roadRisk').textContent=risk==='high'?'🔴 高風險':risk==='medium'?'🟠 中風險':risk==='low'?'🟢 目前可行':'⚪ 無法自動判定';
   const next=new Date(Date.now()+ROAD_CHECK_MS);document.getElementById('nextRoadCheck').textContent=next.toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'});
   document.getElementById('roadAlertText').textContent=d.message||'目前沒有需要立即變更的道路警報。';
+  const sh=document.getElementById('roadSourceHealth');if(sh)sh.textContent=d.source_health||'資料來源狀態：未提供；請以官方道路地圖為準。';
   document.getElementById('routeRecommendation').innerHTML='<b>🚗 今日路線建議：</b>'+getTodayPlan()+'<br><span style="font-size:12px">'+(d.recommendation||'優先使用已除雪的高速／主要幹道；遇到凍結、吹雪或視線不良時不要硬開。')+'</span>';
   if(risk==='high'||(d.trigger_backup===true)){
     const key='snowAlert_'+(d.updated_at||'latest');
@@ -448,6 +449,7 @@ async function refreshRoadStatus(){
  }catch(e){
   document.getElementById('roadRisk').textContent='⚠️ 無法更新';
   document.getElementById('roadAlertText').textContent='即時資料暫時無法取得；請直接開啟官方道路資訊確認。';
+  const sh=document.getElementById('roadSourceHealth');if(sh)sh.textContent='資料來源狀態：⚠️ 自動抓取失敗，未作風險推測。';
  }
 }
 function showSnowAlert(d){
