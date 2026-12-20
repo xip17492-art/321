@@ -110,7 +110,7 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 <div class="grid"><div><div class="muted">總預算</div><div id="total" class="stat">NT$ 0</div></div><div><div class="muted">每人</div><div id="person" class="stat">NT$ 0</div></div><div><div class="muted">待補／預估</div><div id="pending" class="stat">NT$ 0</div></div></div>
 <div style="overflow:auto;margin-top:12px"><table><thead><tr><th class="costName">項目</th><th class="costAmt">總額 NT$</th><th class="desktop">每人</th><th class="costStatus">狀態</th><th class="delete">刪除</th></tr></thead><tbody id="costs"></tbody></table></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" onclick="addCost()">＋新增項目</button><button class="btn" onclick="save()">💾儲存</button><button class="btn" onclick="resetData()">↺恢復初始</button></div>
-<p class="muted">金額欄位可直接點擊輸入；資料會保存在這支 iPhone 的 Safari。建議用 Safari 網址開啟，不要用「檔案」預覽。</p></section>
+<p class="muted">金額欄位可直接點擊輸入；資料會保存在這支 iPhone 的 Safari。建議用 Safari 網址開啟，不要用「檔案」預覽。</p><section class="card"><h2>💴 快速日幣換算</h2><div class="muted">可自行修改匯率。預設 100 日圓 ≈ NT$21。</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><input id="jpyInput" type="number" min="0" placeholder="輸入日圓，例如 10000" oninput="updateFx()"><input id="fxRate" type="number" min="0" step="0.01" value="0.21" oninput="updateFx()"></div><div id="fxResult" class="bigStatus good" style="margin-top:8px">¥0 ≈ NT$0</div></section></section>
 
 <section id="settlement" class="viewSection card"><h2>💰 兩人即時結算｜目前誰支付多少</h2>
 <div class="grid">
@@ -131,7 +131,7 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 <div id="adjustments" style="margin-top:10px"></div>
 <button class="btn" onclick="addAdjustment()">＋新增支付</button>
 </div>
-</section>
+<section class="card"><h2>⛽ 加油／停車／ETC 紀錄</h2><div class="expenseRow"><input id="tripExpenseName" placeholder="項目"><input id="tripExpenseAmount" type="number" min="0" placeholder="NT$"><select id="tripExpensePayer"><option>我</option><option>孫寶</option></select><button class="btn" onclick="saveTripExpense()">新增</button></div><div id="tripExpenseList"></div><div style="margin-top:10px">目前旅行新增支出：<span id="tripExpenseTotal" class="expenseTotal">NT$0</span></div></section></section>
 
 <section id="plan" class="viewSection"><h2>🕐 每日行程</h2>
 <div class="card"><h2>Day 1｜12/21 新千歲 → 札幌</h2><div class="route">CTS 10:55 → 租車 → 白色戀人公園 → 北海道神宮 → 大通 → 狸小路</div><div class="item"><span class="time">10:55</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8D%83%E6%AD%B2%E6%A9%9F%E5%A0%B4">抵達新千歲、入境取行李</a></div><div class="item"><span class="time">11:40</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8D%83%E6%AD%B2%E6%A9%9F%E5%A0%B4%20%E7%A7%9F%E8%BB%8A">租車、確認雪胎／車況</a></div><div class="item"><span class="time">14:30</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E8%89%B2%E6%88%80%E4%BA%BA%E5%85%AC%E5%9C%92%20%E6%9C%AD%E5%B9%8C">白色戀人公園</a></div><div class="item"><span class="time">16:20</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%E7%A5%9E%E5%AE%AE%20%E6%9C%AD%E5%B9%8C">北海道神宮</a></div><div class="item"><span class="time">17:40</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%20%E6%9C%AD%E5%B9%8C">大通公園</a></div><div class="item"><span class="time">19:10</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E7%8B%B8%E5%B0%8F%E8%B7%AF%E5%95%86%E5%BA%97%E8%A1%97%20%E6%9C%AD%E5%B9%8C">狸小路晚餐／採買</a></div></div>
@@ -144,8 +144,8 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 </section>
 
 
-<section class="card"><h2>🚗 每日駕駛快速紀錄</h2><div class="expenseRow"><input id="driveDay" placeholder="例如 Day 4"><input id="driveKm" type="number" min="0" placeholder="公里"><input id="driveTime" placeholder="例如 3小時20分"><button class="btn" onclick="saveDrive()">儲存</button></div><div id="driveList"></div></section>
-<section class="card"><h2>⛽ 加油／停車／ETC 紀錄</h2><div class="expenseRow"><input id="tripExpenseName" placeholder="項目"><input id="tripExpenseAmount" type="number" min="0" placeholder="NT$"><select id="tripExpensePayer"><option>我</option><option>孫寶</option></select><button class="btn" onclick="saveTripExpense()">新增</button></div><div id="tripExpenseList"></div><div style="margin-top:10px">目前旅行新增支出：<span id="tripExpenseTotal" class="expenseTotal">NT$0</span></div></section>
+
+
 <section id="hotels" class="viewSection card"><h2>🏨 三間住宿｜一鍵導航＋周邊餐飲</h2>
 <div class="hotelGrid">
 <div class="hotelCard">
@@ -218,25 +218,27 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 <a class="controlBtn" href="#shopping">🛍️ 必買清單</a>
 <a class="controlBtn" href="#dailycheck">📋 出發檢查</a>
 <a class="controlBtn" href="#roadAR" data-open-view="roadAR">📷 道路 AR</a>
+<a class="controlBtn" href="#hotels" data-open-view="hotels">🏨 住宿</a>
+<a class="controlBtn" href="#settlement" data-open-view="settlement">💳 兩人結算</a>
 </div>
 <div class="quick" style="margin-top:10px">
 <a href="https://www.google.com/maps/search/?api=1&query=札幌站" target="_blank" rel="noopener">📍 Google Maps：札幌</a>
 <a href="https://www.google.com/maps/search/?api=1&query=函館站" target="_blank" rel="noopener">📍 Google Maps：函館</a>
 </div>
-</section>
+<section class="card"><h2>🚗 每日駕駛快速紀錄</h2><div class="expenseRow"><input id="driveDay" placeholder="例如 Day 4"><input id="driveKm" type="number" min="0" placeholder="公里"><input id="driveTime" placeholder="例如 3小時20分"><button class="btn" onclick="saveDrive()">儲存</button></div><div id="driveList"></div></section><section class="card"><h2>🧤 冬季必備</h2><div>暖暖包、防水雪靴、防滑鞋底、手套、帽子、脖圍、行動電源；取車時確認雪胎、雪刷、刮雪板、玻璃清潔用品。</div></section></section>
 
 <section id="dailycheck" class="viewSection card"><h2>📋 每日出發前檢查</h2><div id="dailyCheckBox"></div></section>
 
 <section id="shopping" class="viewSection card"><h2>🛍️ 北海道必買清單</h2><div class="muted">點選完成後會保存在這支 iPhone 的 Safari。</div><div id="shoppingBox" style="margin-top:8px"></div></section>
 
-<section class="card"><h2>💴 快速日幣換算</h2><div class="muted">可自行修改匯率。預設 100 日圓 ≈ NT$21。</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><input id="jpyInput" type="number" min="0" placeholder="輸入日圓，例如 10000" oninput="updateFx()"><input id="fxRate" type="number" min="0" step="0.01" value="0.21" oninput="updateFx()"></div><div id="fxResult" class="bigStatus good" style="margin-top:8px">¥0 ≈ NT$0</div></section>
+
 
 <section id="emergency" class="viewSection card emergency"><h2>🆘 日本自駕緊急資訊</h2><div class="quick">
 <a href="tel:110">🚓 警察 110</a><a href="tel:119">🚑 消防／救護 119</a>
 <a href="tel:%238139">🚗 JAF #8139</a><a href="https://jaf.or.jp/common/call-road-service" target="_blank" rel="noopener">🆘 JAF 線上救援</a><a href="https://www.google.com/maps/search/?api=1&query=%E7%97%85%E9%99%A2" target="_blank" rel="noopener">🏥 附近醫院 Maps</a>
 </div><p class="muted">發生事故先確保人身安全；山區暴風雪不要硬開。</p></section>
 <section id="tasks" class="viewSection card"><h2>☑️ 達成率</h2><div class="grid"><div><div class="muted">總任務</div><div id="taskTotal" class="stat">0</div></div><div><div class="muted">完成</div><div id="taskDone" class="stat">0</div></div><div><div class="muted">完成率</div><div id="taskPct" class="stat">0%</div></div></div><div id="tasksBox" style="margin-top:12px"></div></section>
-<section class="card"><h2>🧤 冬季必備</h2><div>暖暖包、防水雪靴、防滑鞋底、手套、帽子、脖圍、行動電源；取車時確認雪胎、雪刷、刮雪板、玻璃清潔用品。</div></section>
+
 
 <section id="roadAR" class="viewSection card"><h2>📷 北海道冬季道路 AR 辨識</h2>
 <div class="warn"><b>實驗功能：</b>用手機鏡頭即時抓取道路邊界／中央分隔線，畫出輔助線。雪、積雪覆蓋、反光、夜間與彎道都可能造成誤判；<b>請由乘客操作，駕駛中不要手持手機。</b></div>
