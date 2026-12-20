@@ -6,7 +6,7 @@
   "recommendation":"優先使用北海道已除雪的高速／主要幹道；出發前再次確認通行規制、吹雪與道路影像。",
   "backup_reason":"若出現通行止、暴風雪、白茫、結冰限速或預估抵達時間大幅增加，系統會建議改用大雪備案。",
   "sources":[
-    "https://info-road.hdb.hkd.mlit.go.jp/Roadinfo/index.htm",
+    "https://www.hkd.mlit.go.jp/ky/kn/dou_iji/c5c90700000028o4.html",
     "https://www.drivetraffic.jp/?area=01&lv=11&t=r&tab=map",
     "https://northern-road.ceri.go.jp/navi/"
   ]
