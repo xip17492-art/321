@@ -84,24 +84,6 @@ jobs:
           pathlib.Path('road_status.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
           PY
 
-      - name: Push test
-        if: success()
-        env:
-          NTFY_TOPIC: "hokkaido-321-9f7c2a4e6b8d1c5a0e3f7b9d2c6a8e1"
-        run: |
-          if git log -1 --pretty=%B | grep -q '\[PUSH TEST\]'; then
-            curl -fsS -X POST \
-              -H "Title: ❄️ 北海道 App Push 測試" \
-              -H "Priority: high" \
-              -H "Tags: white_check_mark,snowflake" \
-              -H "Click: https://xip17492-art.github.io/321/hokkaido.html" \
-              --data-binary "✅ Push 通知測試成功！如果你現在看到這則通知，代表北海道 App → GitHub → ntfy → iPhone 已經連線正常。" \
-              "https://ntfy.sh/$NTFY_TOPIC"
-            echo "Push test sent."
-          else
-            echo "Not a push-test commit."
-          fi
-
       - name: Send Push notification for new medium/high risk
         if: success()
         env:
