@@ -1,0 +1,69 @@
+name: Hokkaido Hourly Road Status
+
+on:
+  schedule:
+    - cron: '5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-road-status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Fetch official road pages
+        run: |
+          set -e
+          mkdir -p .road-cache
+          curl -L --max-time 30 -A "Mozilla/5.0" "https://info-road.hdb.hkd.mlit.go.jp/Roadinfo/index.htm" -o .road-cache/hokkaido.html || true
+          curl -L --max-time 30 -A "Mozilla/5.0" "https://www.drivetraffic.jp/?area=01&lv=11&t=r&tab=map" -o .road-cache/drivetraffic.html || true
+          curl -L --max-time 30 -A "Mozilla/5.0" "https://northern-road.ceri.go.jp/navi/" -o .road-cache/northern.html || true
+
+      - name: Build hourly status
+        run: |
+          python3 - <<'PY'
+          import json, re, datetime, pathlib
+          files=pathlib.Path('.road-cache')
+          text=''
+          for p in files.glob('*.html'):
+              try: text += '\n' + p.read_text(errors='ignore')
+              except: pass
+          # Conservative keyword scoring. The app still links to the official live maps.
+          stop=len(re.findall(r'通行止|通行止め|通行規制',text))
+          snow=len(re.findall(r'吹雪|暴風雪|大雪|視界不良|ホワイトアウト',text))
+          freeze=len(re.findall(r'凍結|路面凍結|50km/h|５０km/h|50キロ',text))
+          if stop >= 3 or snow >= 4:
+              risk='high'
+          elif stop >= 1 or snow >= 1 or freeze >= 2:
+              risk='medium'
+          else:
+              risk='low'
+          now=datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+          msg={
+            'high':'⚠️ 官方道路資料出現通行規制／大雪關鍵訊息，請先檢查大雪備案與道路影像。',
+            'medium':'🟠 偵測到冬季道路風險（降雪／凍結／規制訊息），建議放慢並優先主要道路。',
+            'low':'🟢 目前未偵測到高強度警報關鍵字；仍請以官方即時道路影像與規制為準。'
+          }[risk]
+          data={
+            'updated_at':now,'risk':risk,'trigger_backup':risk=='high',
+            'message':msg,
+            'recommendation':'若目前路線出現通行止或白茫，立即停止前進並查看備案；不要為了趕行程改走未除雪小路。',
+            'backup_reason':'高風險時優先啟用大雪備案；中風險時先查看道路影像、限速與預估時間。',
+            'metrics':{'stop_keywords':stop,'snow_keywords':snow,'freeze_keywords':freeze},
+            'sources':['https://info-road.hdb.hkd.mlit.go.jp/Roadinfo/index.htm','https://www.drivetraffic.jp/?area=01&lv=11&t=r&tab=map','https://northern-road.ceri.go.jp/navi/']
+          }
+          pathlib.Path('road_status.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
+          PY
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add road_status.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: hourly Hokkaido road status"
+          git push
