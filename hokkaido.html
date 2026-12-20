@@ -90,7 +90,7 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 </div>
 <div id="roadAlertText" class="statusBar">正在取得最新道路監控資料…</div>
 <div class="liveActions">
-<a href="https://info-road.hdb.hkd.mlit.go.jp/Roadinfo/index.htm" target="_blank" rel="noopener">🛣️ 北海道道路情報</a>
+<a href="https://www.hkd.mlit.go.jp/ky/kn/dou_iji/c5c90700000028o4.html" target="_blank" rel="noopener">🛣️ 北海道道路情報</a>
 <a href="https://www.drivetraffic.jp/?area=01&lv=11&t=r&tab=map" target="_blank" rel="noopener">🚗 高速公路即時</a>
 <button onclick="refreshRoadStatus()">🔄 立即更新</button>
 <button class="snowBtn" onclick="openSnowPlan('manual')">❄️ 查看大雪備案</button>
@@ -218,6 +218,7 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 <a class="controlBtn" href="#parking">🅿️ 停車場</a>
 <a class="controlBtn" href="#shopping">🛍️ 必買清單</a>
 <a class="controlBtn" href="#dailycheck">📋 出發檢查</a>
+<a class="controlBtn" href="#roadAR" data-open-view="roadAR">📷 道路 AR</a>
 </div>
 <div class="quick" style="margin-top:10px">
 <a href="https://www.google.com/maps/search/?api=1&query=札幌站" target="_blank" rel="noopener">📍 Google Maps：札幌</a>
@@ -335,14 +336,14 @@ function setParkingStatus(pi,ii,v){const p=parkingData[pi],a=JSON.parse(localSto
 renderParking();
 
 /* ===== Road AR engine ===== */
-let roadARStream=null,roadARFacing='environment',roadARRaf=0;
+let roadARStream=null,roadARFacing='environment',roadARRaf=0,roadARSmoothL=null,roadARSmoothR=null;
 const arVideo=()=>document.getElementById('arVideo'), arCanvas=()=>document.getElementById('arCanvas');
 function arMsg(s,d){const a=document.getElementById('arState'),b=document.getElementById('arDetect');if(a)a.textContent=s;if(b)b.textContent=d||''}
 async function startRoadAR(){
  try{
   if(!navigator.mediaDevices?.getUserMedia){arMsg('此瀏覽器不支援鏡頭','請使用 Safari／Chrome HTTPS');return}
   if(roadARStream)roadARStream.getTracks().forEach(t=>t.stop());
-  roadARStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:roadARFacing},width:{ideal:1280},height:{ideal:720}},audio:false});
+  roadARSmoothL=null;roadARSmoothR=null;roadARStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:roadARFacing},width:{ideal:1280},height:{ideal:720}},audio:false});
   arVideo().srcObject=roadARStream; await arVideo().play(); arMsg('鏡頭已開啟','正在辨識道路線');
   roadARLoop();
  }catch(e){console.error(e);arMsg('鏡頭開啟失敗',e.name==='NotAllowedError'?'請允許相機權限':e.message)}
@@ -351,30 +352,65 @@ async function switchRoadAR(){roadARFacing=roadARFacing==='environment'?'user':'
 function stopRoadAR(){if(roadARStream)roadARStream.getTracks().forEach(t=>t.stop());roadARStream=null;cancelAnimationFrame(roadARRaf);const c=arCanvas();c.getContext('2d').clearRect(0,0,c.width,c.height);arMsg('已關閉','')}
 function roadARLoop(){const v=arVideo();if(!v.videoWidth){roadARRaf=requestAnimationFrame(roadARLoop);return}const c=arCanvas(),w=v.videoWidth,h=v.videoHeight;if(c.width!==w){c.width=w;c.height=h}const x=c.getContext('2d',{willReadFrequently:true});x.clearRect(0,0,w,h);x.drawImage(v,0,0,w,h);roadARDetect(x,w,h);roadARRaf=requestAnimationFrame(roadARLoop)}
 function roadARDetect(ctx,w,h){
- const y0=Math.floor(h*.52), y1=h-1, step=7, img=ctx.getImageData(0,y0,w,y1-y0+1), d=img.data;
- let left=[],right=[],center=[];
- for(let y=y1-y0;y>15;y-=step){
+ const y0=Math.floor(h*.52), y1=h-1, step=8;
+ const img=ctx.getImageData(0,y0,w,y1-y0+1), d=img.data;
+ let left=[],right=[];
+ for(let y=y1-y0;y>18;y-=step){
   const yy=y/(y1-y0), minX=Math.floor(w*(.08+.34*yy)), maxX=Math.ceil(w*(.92-.34*yy)), band=[];
-  for(let xx=minX+2;xx<maxX-2;xx+=step){
-   const i=(y*w+xx)*4, r=d[i],g=d[i+1],b=d[i+2], lum=.299*r+.587*g+.114*b;
-   const j=(y*w+xx-2)*4,k=(y*w+xx+2)*4;
+  for(let xx=minX+3;xx<maxX-3;xx+=step){
+   const i=(y*w+xx)*4, r=d[i],g=d[i+1],b=d[i+2];
+   const lum=.299*r+.587*g+.114*b;
+   const j=(y*w+xx-3)*4,k=(y*w+xx+3)*4;
    const edge=Math.abs((.299*d[j]+.587*d[j+1]+.114*d[j+2])-(.299*d[k]+.587*d[k+1]+.114*d[k+2]));
-   const bright=lum>145, yellow=r>130&&g>105&&b<100;
-   if((bright||yellow)&&edge>10)band.push([xx,edge+(yellow?25:0)]);
+   const bright=lum>155, yellow=r>135&&g>105&&b<105;
+   if((bright||yellow)&&edge>14)band.push([xx,edge+(yellow?30:0)]);
   }
   band.sort((a,b)=>b[1]-a[1]);
-  const mid=w/2;
-  const l=band.find(p=>p[0]<mid-w*.04), rr=band.find(p=>p[0]>mid+w*.04);
+  const mid=w/2, l=band.find(p=>p[0]<mid-w*.045), rr=band.find(p=>p[0]>mid+w*.045);
   if(l)left.push([l[0],y+y0]); if(rr)right.push([rr[0],y+y0]);
  }
- const fit=a=>{if(a.length<3)return null;let sx=0,sy=0,sxx=0,sxy=0,n=a.length;for(const p of a){sx+=p[1];sy+=p[0];sxx+=p[1]*p[1];sxy+=p[1]*p[0]}let den=n*sxx-sx*sx;if(!den)return null;return [(n*sxy-sx*sy)/den,(sy-((n*sxy-sx*sy)/den)*sx)/n]};
- const L=fit(left),R=fit(right), yTop=h*.54,yBot=h*.98;
- ctx.save();ctx.lineWidth=Math.max(5,w/240);ctx.lineCap='round';let detected=0;
- function line(f,color){if(!f)return;const [m,b]=f;ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(m*yTop+b,yTop);ctx.lineTo(m*yBot+b,yBot);ctx.stroke();detected++}
- line(L,'#ffd60a');line(R,'#ffd60a');
- if(L&&R){const ml=(L[0]+R[0])/2,bl=(L[1]+R[1])/2;ctx.strokeStyle='#ff3b30';ctx.beginPath();ctx.moveTo(ml*yTop+bl,yTop);ctx.lineTo(ml*yBot+bl,yBot);ctx.stroke();ctx.fillStyle='#30d158aa';ctx.beginPath();ctx.moveTo(L[0]*yTop+L[1],yTop);ctx.lineTo(R[0]*yTop+R[1],yTop);ctx.lineTo(R[0]*yBot+R[1],yBot);ctx.lineTo(L[0]*yBot+L[1],yBot);ctx.closePath();ctx.fill();document.getElementById('arDetect').textContent='🟢 偵測到左右道路線';}
- else if(L||R){ctx.strokeStyle='#30d158';ctx.setLineDash([18,12]);ctx.beginPath();const f=L||R;ctx.moveTo(f[0]*yTop+f[1],yTop);ctx.lineTo(f[0]*yBot+f[1],yBot);ctx.stroke();ctx.setLineDash([]);document.getElementById('arDetect').textContent='🟡 偵測到單側道路線';}
- else {ctx.strokeStyle='#ff3b30';ctx.globalAlpha=.65;ctx.beginPath();ctx.moveTo(w*.5,yTop);ctx.lineTo(w*.5,yBot);ctx.stroke();ctx.globalAlpha=1;document.getElementById('arDetect').textContent='⚪ 線條不明，僅顯示方向參考';}
+ const fit=a=>{
+  if(a.length<4)return null;
+  let sx=0,sy=0,sxx=0,sxy=0,n=a.length;
+  for(const p of a){sx+=p[1];sy+=p[0];sxx+=p[1]*p[1];sxy+=p[1]*p[0]}
+  const den=n*sxx-sx*sx;if(!den)return null;
+  const m=(n*sxy-sx*sy)/den,b=(sy-m*sx)/n;
+  let err=0;for(const p of a)err+=Math.abs(p[0]-(m*p[1]+b));
+  return err/n<Math.max(18,w*.018)?[m,b]:null;
+ };
+ const L=fit(left),R=fit(right),yTop=h*.54,yBot=h*.98;
+ // Temporal smoothing prevents the line from jumping around with snow/reflections.
+ if(!roadARSmooth)L=null,R=null;
+ function smooth(prev,next){
+  if(!next)return prev;
+  if(!prev)return next;
+  return [prev[0]*.82+next[0]*.18,prev[1]*.82+next[1]*.18];
+ }
+ roadARSmoothL=smooth(roadARSmoothL,L); roadARSmoothR=smooth(roadARSmoothR,R);
+ ctx.save();ctx.lineWidth=Math.max(5,w/245);ctx.lineCap='round';
+ function line(f,dash,color){
+  if(!f)return;
+  if(dash)ctx.setLineDash(dash); else ctx.setLineDash([]);
+  ctx.strokeStyle=color;ctx.beginPath();
+  ctx.moveTo(f[0]*yTop+f[1],yTop);ctx.lineTo(f[0]*yBot+f[1],yBot);ctx.stroke();
+  ctx.setLineDash([]);
+ }
+ const sl=roadARSmoothL,sr=roadARSmoothR;
+ if(sl&&sr){
+  line(sl,null,'#ffd60a');line(sr,null,'#ffd60a');
+  const ml=(sl[0]+sr[0])/2,bl=(sl[1]+sr[1])/2;
+  ctx.strokeStyle='#ff3b30';ctx.beginPath();ctx.moveTo(ml*yTop+bl,yTop);ctx.lineTo(ml*yBot+bl,yBot);ctx.stroke();
+  ctx.fillStyle='#30d15833';ctx.beginPath();
+  ctx.moveTo(sl[0]*yTop+sl[1],yTop);ctx.lineTo(sr[0]*yTop+sr[1],yTop);
+  ctx.lineTo(sr[0]*yBot+sr[1],yBot);ctx.lineTo(sl[0]*yBot+sl[1],yBot);ctx.closePath();ctx.fill();
+  document.getElementById('arDetect').textContent='🟢 穩定偵測到左右道路線';
+ }else if(sl||sr){
+  line(sl||sr,[18,12],'#30d158');
+  document.getElementById('arDetect').textContent='🟡 單側道路線（參考）';
+ }else{
+  ctx.strokeStyle='#ff3b30';ctx.globalAlpha=.5;ctx.beginPath();ctx.moveTo(w*.5,yTop);ctx.lineTo(w*.5,yBot);ctx.stroke();ctx.globalAlpha=1;
+  document.getElementById('arDetect').textContent='⚪ 未確認道路線，僅顯示方向參考';
+ }
  ctx.restore();
 }
 
@@ -452,7 +488,41 @@ window.addEventListener('load',()=>{
    const p=document.createElement('button');p.className='btn';p.textContent='📲 開啟手機 Push';p.onclick=openPushSetup;a.appendChild(p);
  }
 });
-</script><div class="mobileBottom" id="mobileBottom">
+<script>
+(function(){
+  const sections=['control','plan','weather','parking','budget','shopping','tasks','emergency','dailycheck','settlement','roadAR'];
+  const sectionSet=new Set(sections);
+  function showView(id){
+    if(!sectionSet.has(id)) return;
+    document.querySelectorAll('.viewSection').forEach(s=>s.classList.remove('active'));
+    const t=document.getElementById(id); if(t)t.classList.add('active');
+    document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+    const dayTabs=document.getElementById('dayTabs');
+    if(dayTabs)dayTabs.style.display=id==='plan'?'flex':'none';
+    if(id==='plan')setDay(currentDay);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  let currentDay=Math.min(7,Math.max(1,new Date().getDate()-20));
+  function setDay(n){
+    currentDay=n;
+    document.querySelectorAll('.dayTabs button').forEach(b=>b.classList.toggle('active',b.dataset.day===String(n)));
+    document.querySelectorAll('#plan .card').forEach((card,i)=>card.classList.toggle('dayActive',i===n-1));
+  }
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+  document.querySelectorAll('[data-open-view]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showView(a.dataset.openView)}));
+  document.querySelectorAll('.dayTabs button').forEach(b=>b.addEventListener('click',()=>setDay(Number(b.dataset.day))));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1);
+    if(sectionSet.has(id)){e.preventDefault();showView(id)}
+  }));
+  // The snow backup button should open the emergency view, not scroll into a hidden section.
+  window.openSnowPlan=window.openSnowPlan||function(){showView('emergency')};
+  document.addEventListener('DOMContentLoaded',()=>{
+    showView('control');
+    setDay(currentDay);
+  });
+})();
+</script></script><div class="mobileBottom" id="mobileBottom">
 <button data-view="control" class="active"><b>🚗</b>首頁</button>
 <button data-view="plan"><b>📅</b>行程</button>
 <button data-view="weather"><b>🌨️</b>天氣</button>
