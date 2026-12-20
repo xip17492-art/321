@@ -9,11 +9,54 @@
 .controlGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.controlBtn{display:block;text-decoration:none;text-align:center;background:#eef5fb;border:1px solid #cddfed;border-radius:12px;padding:12px;color:#1769aa;font-weight:800}.bigStatus{font-size:18px;font-weight:800;padding:12px;border-radius:12px;margin-bottom:10px}.progress{height:12px;background:#e8edf3;border-radius:99px;overflow:hidden}.progress>div{height:100%;background:#1769aa;width:0}.checkRow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #edf0f4}.checkRow input{width:22px;min-height:22px}.shoppingRow{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #edf0f4}.shoppingRow input{width:22px;min-height:22px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.quick a{padding:12px;border-radius:12px;background:#f7f9fc;text-decoration:none;color:#172033;font-weight:800;text-align:center}.emergency{background:#fff0f0;border:1px solid #f0b8b8}.moneyRow{display:grid;grid-template-columns:1.3fr .8fr 1fr auto;gap:6px;margin-bottom:7px}@media(max-width:650px){.controlGrid,.quick{grid-template-columns:1fr}.moneyRow{grid-template-columns:1.2fr .8fr 1fr auto}}.weatherPanel{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.weatherChoice{padding:12px;border-radius:12px;border:1px solid #dce4ee}.weatherChoice select{margin-top:6px}.expenseTotal{font-size:22px;font-weight:800}.expenseRow{display:grid;grid-template-columns:1.2fr .8fr 1fr auto;gap:6px;margin:7px 0}@media(max-width:650px){.weatherPanel{grid-template-columns:1fr}.expenseRow{grid-template-columns:1.2fr .8fr 1fr auto}}.hotelGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hotelCard{background:#f7f9fc;border:1px solid #dce4ee;border-radius:14px;padding:12px}.hotelCard h3{margin:0 0 4px;font-size:17px}.hotelCard .date{font-size:12px;color:#68758a;margin-bottom:8px}.hotelNav{display:block;text-decoration:none;background:#1769aa;color:#fff;border-radius:10px;padding:10px;text-align:center;font-weight:800;margin:8px 0}.foodItem{padding:8px 0;border-top:1px solid #e5eaf0}.foodItem a{color:#1769aa;text-decoration:none;font-weight:800}.parkingCard{background:#f7f9fc;border:1px solid #dce4ee;border-radius:14px;padding:12px;margin:10px 0}.parkingTitle{font-size:17px;font-weight:800}.parkingMeta{font-size:13px;color:#68758a;margin:4px 0 8px}.parkingChoice{border-top:1px solid #e5eaf0;padding:10px 0}.parkingBtns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}.parkingBtns a,.parkingBtns button{display:block;text-align:center;text-decoration:none;border:0;border-radius:9px;padding:9px;background:#1769aa;color:#fff;font-size:14px;font-weight:800}.parkingBtns a.alt{background:#eef5fb;color:#1769aa}.parkingStatus{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center}.parkingStatus select{min-height:38px}@media(max-width:650px){.parkingBtns{grid-template-columns:1fr}}@media(max-width:650px){.hotelGrid{grid-template-columns:1fr}}
 /* ===== 北海道道路 AR ===== */
 .arWrap{position:relative;background:#071019;border-radius:14px;overflow:hidden;min-height:280px}.arVideo{display:block;width:100%;height:min(68vh,620px);min-height:280px;object-fit:cover;background:#000}.arCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.arHud{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}.arHud span{background:#000b;color:#fff;padding:6px 9px;border-radius:999px;font-size:12px}.arBtns{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.arBtns button{border:0;border-radius:9px;padding:10px 12px;background:#1769aa;color:#fff;font-size:14px;font-weight:800}.arBtns button.alt{background:#eef5fb;color:#1769aa;border:1px solid #cddfed}.arNote{font-size:12px;color:#68758a;margin-top:8px}.arLegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:8px}.arLegend b{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:4px;vertical-align:middle}.arCenter{background:#ff3b30}.arEdge{background:#ffd60a}.arGuide{background:#30d158}@media(max-width:650px){.arVideo{height:58vh;min-height:300px}}
+
+/* ===== 大雪即時監控／備案中心 v1 ===== */
+.snowPanel{background:linear-gradient(135deg,#102a43,#174a73);color:#fff;border:0}
+.liveGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.liveBox{background:#ffffff16;border:1px solid #ffffff24;border-radius:12px;padding:10px}
+.liveBox b{display:block;font-size:16px}.liveBox span{font-size:12px;opacity:.85}
+.liveActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.liveActions a,.liveActions button{border:0;border-radius:10px;padding:11px;text-align:center;text-decoration:none;font-weight:800;font-size:14px;background:#fff;color:#123a68}
+.liveActions .snowBtn{background:#f7b955;color:#172033}
+.statusBar{padding:10px;border-radius:11px;margin-top:10px;background:#ffffff12}
+.alertModal{position:fixed;inset:0;background:#0009;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px}
+.alertModal.show{display:flex}.alertCard{max-width:520px;width:100%;background:#fff;border-radius:18px;padding:20px;color:#172033;box-shadow:0 15px 50px #0006}
+.alertCard h3{margin:0 0 8px}.alertBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.alertBtns button{border:0;border-radius:10px;padding:12px;font-weight:800}.alertPrimary{background:#b42318;color:#fff}.alertSecondary{background:#eef5fb;color:#1769aa}
+@media(max-width:650px){.liveGrid{grid-template-columns:1fr}.liveActions{grid-template-columns:1fr}}
 </style></head>
 <body>
 <header><h1>❄️ 北海道 7天6夜｜冬季自駕</h1><div>2026/12/21 10:55 新千歲 → 12/27 函館離境｜2人</div></header>
 <nav><a href="#control">🚗控制台</a><a href="#roadAR">📷道路AR</a><a href="#budget">💰預算</a><a href="#plan">🕐行程</a><a href="#weather">🌨️天氣</a><a href="#parking">🅿️停車</a><a href="#shopping">🛍️必買</a><a href="#tasks">☑️達成率</a><a href="#emergency">🆘緊急</a></nav>
 <main>
+<section id="snowMonitor" class="card snowPanel">
+<h2>❄️ 大雪／道路即時監控中心</h2>
+<div class="muted" style="color:#dbeeff">每小時自動更新；App 開啟期間會每 60 分鐘重新檢查，發現高風險會跳出「是否改走大雪備案」。</div>
+<div class="liveGrid" style="margin-top:10px">
+<div class="liveBox"><span>最後更新</span><b id="roadUpdated">讀取中…</b></div>
+<div class="liveBox"><span>道路風險</span><b id="roadRisk">讀取中…</b></div>
+<div class="liveBox"><span>下一次檢查</span><b id="nextRoadCheck">計算中…</b></div>
+</div>
+<div id="roadAlertText" class="statusBar">正在取得最新道路監控資料…</div>
+<div class="liveActions">
+<a href="https://info-road.hdb.hkd.mlit.go.jp/Roadinfo/index.htm" target="_blank" rel="noopener">🛣️ 北海道道路情報</a>
+<a href="https://www.drivetraffic.jp/?area=01&lv=11&t=r&tab=map" target="_blank" rel="noopener">🚗 高速公路即時</a>
+<button onclick="refreshRoadStatus()">🔄 立即更新</button>
+<button class="snowBtn" onclick="openSnowPlan('manual')">❄️ 查看大雪備案</button>
+</div>
+<div id="routeRecommendation" class="statusBar"></div>
+</section>
+
+<div id="snowModal" class="alertModal" role="dialog" aria-modal="true">
+<div class="alertCard">
+<h3>🚨 接下來可能遇到大雪／道路風險</h3>
+<div id="snowModalText">系統偵測到冬季道路風險。</div>
+<div class="alertBtns">
+<button class="alertPrimary" onclick="openSnowPlan('alert')">使用大雪備案</button>
+<button class="alertSecondary" onclick="dismissSnowAlert()">先維持原行程</button>
+</div>
+</div>
+</div>
+
 <section id="budget" class="card"><h2>💰 旅行預算｜可直接輸入金額</h2>
 <div class="grid"><div><div class="muted">總預算</div><div id="total" class="stat">NT$ 0</div></div><div><div class="muted">每人</div><div id="person" class="stat">NT$ 0</div></div><div><div class="muted">待補／預估</div><div id="pending" class="stat">NT$ 0</div></div></div>
 <div style="overflow:auto;margin-top:12px"><table><thead><tr><th class="costName">項目</th><th class="costAmt">總額 NT$</th><th class="desktop">每人</th><th class="costStatus">狀態</th><th class="delete">刪除</th></tr></thead><tbody id="costs"></tbody></table></div>
@@ -282,4 +325,73 @@ function roadARDetect(ctx,w,h){
  else {ctx.strokeStyle='#ff3b30';ctx.globalAlpha=.65;ctx.beginPath();ctx.moveTo(w*.5,yTop);ctx.lineTo(w*.5,yBot);ctx.stroke();ctx.globalAlpha=1;document.getElementById('arDetect').textContent='⚪ 線條不明，僅顯示方向參考';}
  ctx.restore();
 }
+
+/* ===== 大雪即時監控／自動備案 ===== */
+const ROAD_STATUS_URL='road_status.json';
+const ROAD_CHECK_MS=60*60*1000;
+let roadTimer=null;
+function fmtRoadTime(s){try{return new Date(s).toLocaleString('zh-TW',{hour12:false,month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return s||'—'}}
+function getTodayPlan(){
+ const d=new Date(), day=d.getDate();
+ if(day===21)return 'D1：新千歲 → 白色戀人工廠 → 北海道神宮 → 札幌市區';
+ if(day===22)return 'D2：札幌 → 小樽 → 天狗山 → 札幌';
+ if(day===23)return 'D3：札幌市區 → 藻岩山';
+ if(day===24)return 'D4：札幌 → 登別 → 洞爺湖';
+ if(day===25)return 'D5：洞爺湖 → 雪地活動 → 函館';
+ if(day===26)return 'D6：函館市區';
+ if(day===27)return 'D7：函館 → 機場／返程';
+ return '北海道冬季自駕';
+}
+async function refreshRoadStatus(){
+ try{
+  const r=await fetch(ROAD_STATUS_URL+'?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const d=await r.json();
+  const risk=d.risk||'unknown';
+  document.getElementById('roadUpdated').textContent=fmtRoadTime(d.updated_at);
+  document.getElementById('roadRisk').textContent=risk==='high'?'🔴 高風險':risk==='medium'?'🟠 中風險':'🟢 目前可行';
+  const next=new Date(Date.now()+ROAD_CHECK_MS);document.getElementById('nextRoadCheck').textContent=next.toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'});
+  document.getElementById('roadAlertText').textContent=d.message||'目前沒有需要立即變更的道路警報。';
+  document.getElementById('routeRecommendation').innerHTML='<b>🚗 今日路線建議：</b>'+getTodayPlan()+'<br><span style="font-size:12px">'+(d.recommendation||'優先使用已除雪的高速／主要幹道；遇到凍結、吹雪或視線不良時不要硬開。')+'</span>';
+  if(risk==='high'||(d.trigger_backup===true)){
+    const key='snowAlert_'+(d.updated_at||'latest');
+    if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,'1');showSnowAlert(d)}
+  }
+ }catch(e){
+  document.getElementById('roadRisk').textContent='⚠️ 無法更新';
+  document.getElementById('roadAlertText').textContent='即時資料暫時無法取得；請直接開啟官方道路資訊確認。';
+ }
+}
+function showSnowAlert(d){
+ const m=document.getElementById('snowModalText');
+ m.innerHTML='<b>'+(d.message||'偵測到道路風險')+'</b><br><br>'+(d.backup_reason||'建議先查看大雪備案，再決定是否繼續原路線。');
+ document.getElementById('snowModal').classList.add('show');
+ if('Notification' in window && Notification.permission==='granted'){
+   try{new Notification('北海道自駕｜大雪警報',{body:d.message||'可能需要改走大雪備案'})}catch(e){}
+ }
+}
+function dismissSnowAlert(){document.getElementById('snowModal').classList.remove('show')}
+function openSnowPlan(source){
+ dismissSnowAlert();
+ const target=document.getElementById('emergency');
+ if(target)target.scrollIntoView({behavior:'smooth'});
+ else window.location.hash='#emergency';
+ try{localStorage.setItem('snowPlanRequestedAt',new Date().toISOString())}catch(e){}
+}
+async function enableRoadNotifications(){
+ if(!('Notification' in window)){alert('此瀏覽器不支援通知；請用 iPhone Safari 加入主畫面後再嘗試。');return}
+ const p=await Notification.requestPermission();
+ if(p==='granted'){alert('已啟用通知。App 開啟期間若偵測到高風險，會提醒你。');}
+ else alert('通知權限未開啟。');
+}
+function registerSnowSW(){
+ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+window.addEventListener('load',()=>{
+ registerSnowSW();
+ refreshRoadStatus();
+ roadTimer=setInterval(refreshRoadStatus,ROAD_CHECK_MS);
+ const b=document.createElement('button');b.className='btn';b.textContent='🔔 啟用大雪提醒';b.onclick=enableRoadNotifications;
+ const a=document.querySelector('#snowMonitor .liveActions');if(a)a.appendChild(b);
+});
 </script></body></html>
