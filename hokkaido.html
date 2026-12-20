@@ -25,7 +25,7 @@
 @media(max-width:650px){.liveGrid{grid-template-columns:1fr}.liveActions{grid-template-columns:1fr}}
 
 /* ===== 手機人性化 UI v2：少滑動、分頁式操作 ===== */
-html{scroll-behavior:smooth}body{padding-bottom:72px}
+html{scroll-behavior:smooth}body{padding-bottom:env(safe-area-inset-bottom)}
 header{padding:16px 14px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #0002}
 header h1{font-size:20px}.appTop{font-size:12px;opacity:.9}
 main{padding:8px;max-width:720px}
@@ -45,9 +45,7 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 .dayTabs::-webkit-scrollbar{display:none}
 .dayTabs button{flex:0 0 auto;border:1px solid #dce4ee;background:#fff;border-radius:999px;padding:8px 12px;font-weight:800}
 .dayTabs button.active{background:#1769aa;color:#fff;border-color:#1769aa}
-.mobileBottom{position:fixed;bottom:0;left:0;right:0;height:66px;background:#fff;border-top:1px solid #dce4ee;z-index:100;display:grid;grid-template-columns:repeat(5,1fr);box-shadow:0 -4px 15px #00000012;padding-bottom:env(safe-area-inset-bottom)}
-.mobileBottom button{border:0;background:#fff;color:#536579;font-size:11px;font-weight:800}
-.mobileBottom button b{display:block;font-size:19px;line-height:23px}.mobileBottom button.active{color:#1769aa}
+
 .compactOnly{display:none}
 @media(max-width:650px){
  .sectionTabs{grid-template-columns:repeat(4,1fr)}
@@ -520,10 +518,4 @@ window.addEventListener('load',()=>{
   showView('control');
   setDay(currentDay);
 })();
-</script><div class="mobileBottom" id="mobileBottom">
-<button data-view="control" class="active"><b>🚗</b>首頁</button>
-<button data-view="plan"><b>📅</b>行程</button>
-<button data-view="weather"><b>🌨️</b>天氣</button>
-<button data-view="parking"><b>🅿️</b>停車</button>
-<button data-view="emergency"><b>🆘</b>備案</button>
-</div></body></html>
+</script></body></html>
