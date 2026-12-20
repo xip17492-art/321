@@ -122,7 +122,7 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 <tr><td>虎航去程</td><td>NT$ 13,558</td><td>我</td><td>共同</td></tr>
 <tr><td>星宇回程</td><td>NT$ 11,051 × 2</td><td>各自</td><td>各自負擔</td></tr>
 <tr><td>租車</td><td>NT$ 16,836</td><td>我</td><td>共同</td></tr>
-<tr><td>We Hotel</td><td>NT$ 15,707</td><td>我</td><td>共同</td></tr>
+<tr><td>We Hotel</td><td>NT$ 15,707</td><td>孫寶</td><td>共同</td></tr>
 <tr><td>12/21–12/24 札幌住宿</td><td>NT$ 12,948</td><td>孫寶</td><td>共同</td></tr>
 </tbody></table></div>
 <div style="margin-top:16px;padding:12px;background:#f7f9fc;border-radius:12px">
@@ -261,8 +261,8 @@ function delCost(i){if(confirm("確定刪除「"+costs[i].name+"」？")){costs.
 function resetData(){if(confirm("恢復初始預算與任務？")){localStorage.removeItem("hokkaidoCosts");localStorage.removeItem("hokkaidoTasks");costs=initial.map(x=>({name:x[0],total:x[1],status:x[2]}));done=Array(taskList.length).fill(false);render();renderTasks()}}
 function renderTasks(){const b=document.getElementById("tasksBox");b.innerHTML="";taskList.forEach((t,i)=>{const l=document.createElement("label");l.style.display="block";l.style.padding="7px 0";l.innerHTML='<input type="checkbox" style="width:22px;height:22px;vertical-align:middle;margin-right:8px" '+(done[i]?"checked":"")+' onchange="done['+i+']=this.checked;localStorage.setItem(\'hokkaidoTasks\',JSON.stringify(done));renderTasks()"> '+t;b.appendChild(l)});const n=done.filter(Boolean).length;document.getElementById("taskTotal").textContent=taskList.length;document.getElementById("taskDone").textContent=n;document.getElementById("taskPct").textContent=Math.round(n/taskList.length*100)+"%"}
 function renderSettlement(){
-  const meBase=13558+16836+15707;
-  const sbBase=12948;
+  const meBase=13558+16836;
+  const sbBase=12948+15707;
   const adjustments=JSON.parse(localStorage.getItem("hokkaidoAdjustments")||"[]");
   const meAdj=adjustments.filter(x=>x.payer==="我").reduce((a,x)=>a+(Number(x.amount)||0),0);
   const sbAdj=adjustments.filter(x=>x.payer==="孫寶").reduce((a,x)=>a+(Number(x.amount)||0),0);
