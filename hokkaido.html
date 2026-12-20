@@ -380,6 +380,8 @@ function roadARDetect(ctx,w,h){
 
 /* ===== 大雪即時監控／自動備案 ===== */
 const ROAD_STATUS_URL='road_status.json';
+const PUSH_TOPIC='hokkaido-321-9f7c2a4e6b8d1c5a0e3f7b9d2c6a8e1';
+const PUSH_URL='https://ntfy.sh/'+PUSH_TOPIC;
 const ROAD_CHECK_MS=60*60*1000;
 let roadTimer=null;
 function fmtRoadTime(s){try{return new Date(s).toLocaleString('zh-TW',{hour12:false,month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return s||'—'}}
@@ -431,11 +433,12 @@ function openSnowPlan(source){
  try{localStorage.setItem('snowPlanRequestedAt',new Date().toISOString())}catch(e){}
 }
 async function enableRoadNotifications(){
- if(!('Notification' in window)){alert('此瀏覽器不支援通知；請用 iPhone Safari 加入主畫面後再嘗試。');return}
+ if(!('Notification' in window)){alert('此瀏覽器不支援通知；請用 iPhone Safari。');return}
  const p=await Notification.requestPermission();
- if(p==='granted'){alert('已啟用通知。App 開啟期間若偵測到高風險，會提醒你。');}
+ if(p==='granted'){alert('已開啟 App 內通知。若要在 App 關閉時仍收到大雪 Push，請再開啟「手機 Push」設定。');}
  else alert('通知權限未開啟。');
 }
+function openPushSetup(){window.open(PUSH_URL,'_blank','noopener');}
 function registerSnowSW(){
  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
@@ -443,8 +446,11 @@ window.addEventListener('load',()=>{
  registerSnowSW();
  refreshRoadStatus();
  roadTimer=setInterval(refreshRoadStatus,ROAD_CHECK_MS);
- const b=document.createElement('button');b.className='btn';b.textContent='🔔 啟用大雪提醒';b.onclick=enableRoadNotifications;
- const a=document.querySelector('#snowMonitor .liveActions');if(a)a.appendChild(b);
+ const a=document.querySelector('#snowMonitor .liveActions');
+ if(a){
+   const b=document.createElement('button');b.className='btn';b.textContent='🔔 啟用 App 提醒';b.onclick=enableRoadNotifications;a.appendChild(b);
+   const p=document.createElement('button');p.className='btn';p.textContent='📲 開啟手機 Push';p.onclick=openPushSetup;a.appendChild(p);
+ }
 });
 </script><div class="mobileBottom" id="mobileBottom">
 <button data-view="control" class="active"><b>🚗</b>首頁</button>
