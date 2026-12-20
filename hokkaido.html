@@ -57,7 +57,6 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
  .desktop{display:none}
 }
 @media(min-width:651px){
- .mobileBottom{display:none}
  .sectionTabs{display:none}
  .viewSection{display:block!important}
 }
@@ -86,9 +85,9 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 <div class="liveBox"><span>道路風險</span><b id="roadRisk">讀取中…</b></div>
 <div class="liveBox"><span>下一次檢查</span><b id="nextRoadCheck">計算中…</b></div>
 </div>
-<div id="roadAlertText" class="statusBar">正在取得最新道路監控資料…</div>
+<div id="roadAlertText" class="statusBar">正在取得最新道路監控資料…</div><div id="roadSourceHealth" class="muted" style="margin-top:6px">資料來源檢查中…</div>
 <div class="liveActions">
-<a href="https://www.hkd.mlit.go.jp/ky/kn/dou_iji/c5c90700000028o4.html" target="_blank" rel="noopener">🛣️ 北海道道路情報</a>
+<a href="https://northern-road.ceri.go.jp/navi/" target="_blank" rel="noopener">🛣️ 北海道道路情報</a>
 <a href="https://www.drivetraffic.jp/?area=01&lv=11&t=r&tab=map" target="_blank" rel="noopener">🚗 高速公路即時</a>
 <button onclick="refreshRoadStatus()">🔄 立即更新</button>
 <button class="snowBtn" onclick="openSnowPlan('manual')">❄️ 查看大雪備案</button>
@@ -144,7 +143,7 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 <div class="card"><h2>Day 7｜12/27 函館 → 還車</h2><div class="item"><span class="time">11:00</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%87%BD%E9%A4%A8%E7%AB%99">退房</a></div><div class="item"><span class="time">11:00–12:30</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%87%BD%E9%A4%A8%20%E7%A7%9F%E8%BB%8A%E9%82%84%E8%BB%8A">加油、前往還車</a></div><div class="item"><span class="time">12:30–13:15</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%87%BD%E9%A4%A8%E6%A9%9F%E5%A0%B4">確認ETC、行李、車內物品</a></div><div class="item"><span class="time">14:00</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%87%BD%E9%A4%A8%20%E7%A7%9F%E8%BB%8A%E9%82%84%E8%BB%8A">目標完成還車</a></div></div>
 </section>
 
-<section class="card"><h2>❄️ 暴風雪紅黃綠燈｜手動快速判斷</h2><div class="weatherPanel"><div class="weatherChoice"><b>目前路況</b><select id="roadRisk" onchange="updateRoadRisk()"><option value="green">🟢 綠燈｜正常行程</option><option value="yellow">🟡 黃燈｜縮短山區行程</option><option value="red">🔴 紅燈｜取消山區／就近活動</option></select></div><div class="weatherChoice"><b>今日能見度</b><select id="visibilityRisk" onchange="updateRoadRisk()"><option value="good">良好</option><option value="fair">普通</option><option value="poor">很差</option></select></div></div><div id="roadAdvice" class="good" style="margin-top:10px">🟢 建議：照原行程，仍需隨時注意道路狀況。</div></section>
+
 <section class="card"><h2>🚗 每日駕駛快速紀錄</h2><div class="expenseRow"><input id="driveDay" placeholder="例如 Day 4"><input id="driveKm" type="number" min="0" placeholder="公里"><input id="driveTime" placeholder="例如 3小時20分"><button class="btn" onclick="saveDrive()">儲存</button></div><div id="driveList"></div></section>
 <section class="card"><h2>⛽ 加油／停車／ETC 紀錄</h2><div class="expenseRow"><input id="tripExpenseName" placeholder="項目"><input id="tripExpenseAmount" type="number" min="0" placeholder="NT$"><select id="tripExpensePayer"><option>我</option><option>孫寶</option></select><button class="btn" onclick="saveTripExpense()">新增</button></div><div id="tripExpenseList"></div><div style="margin-top:10px">目前旅行新增支出：<span id="tripExpenseTotal" class="expenseTotal">NT$0</span></div></section>
 <section id="hotels" class="viewSection card"><h2>🏨 三間住宿｜一鍵導航＋周邊餐飲</h2>
@@ -163,7 +162,7 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 <div class="hotelCard">
 <h3>🏨 12/24–12/25｜WE Hotel Toya</h3>
 <div class="date">洞爺湖・西側｜你提供的 Google Maps 住宿位置</div>
-<a class="hotelNav" href="https://maps.app.goo.gl/1DWDAkWPnLZjxZbx6?g_st=ic" target="_blank" rel="noopener">🚗 一鍵導航到入住飯店</a>
+<a class="hotelNav" href="https://www.google.com/maps/search/?api=1&query=WE%20Hotel%20Toya" target="_blank" rel="noopener">🚗 一鍵導航到入住飯店</a>
 <div class="foodItem">🍽️ <a href="https://www.google.com/maps/search/?api=1&query=WE%20Hotel%20Toya%20EZO%20Cuisine" target="_blank" rel="noopener">EZO Cuisine</a>｜飯店內，最省事的晚餐選擇</div>
 <div class="foodItem">☕ <a href="https://www.google.com/maps/search/?api=1&query=Cafe%20Lake%20Toya" target="_blank" rel="noopener">Cafe Lake Toya</a>｜咖啡／輕食，📍約0.9km／步行約11分鐘</div>
 <div class="foodItem">🍽️ <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A7%E3%83%8B%E3%83%83%E3%82%AF%E3%82%B9%E6%B4%9E%E7%88%BA%E3%82%AF%E3%83%A9%E3%83%96" target="_blank" rel="noopener">フェニックス洞爺クラブ</a>｜較有質感的法餐／晚餐，📍約0.8km／步行約10分鐘</div>
@@ -175,7 +174,7 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 <h3>🏨 12/25–12/27｜函館五稜郭微笑尊貴飯店</h3>
 <div class="date">Smile Hotel Premium Hakodate Goryokaku｜退房 12/27</div>
 <div class="muted">📍 〒040-0011 北海道函館市本町8-15｜五稜郭公園前電停約3分鐘</div>
-<a class="hotelNav" href="https://maps.app.goo.gl/HaVjDLgNcHSu8Sx46?g_st=il" target="_blank" rel="noopener">🚗 一鍵導航到入住飯店</a>
+<a class="hotelNav" href="https://www.google.com/maps/search/?api=1&query=Smile%20Hotel%20Premium%20Hakodate%20Goryokaku" target="_blank" rel="noopener">🚗 一鍵導航到入住飯店</a>
 <div class="foodItem">🐟 <a href="https://www.google.com/maps/search/?api=1&query=%E5%87%BD%E9%A4%A8%E6%9C%9D%E5%B8%82%20%E5%87%BD%E9%A4%A8" target="_blank" rel="noopener">函館朝市</a>｜12/26 早餐首選，📍約3.7km／電車約20分鐘</div>
 <div class="foodItem">🍜 <a href="https://www.google.com/maps/search/?api=1&query=%E9%87%8D%E5%87%BD%E9%A4%A8%E9%BA%BA%E5%8E%A8%E3%81%82%E3%81%98%E3%81%95%E3%81%84%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">函館麺厨房あじさい 本店</a>｜函館鹽拉麵，📍約1km／步行約12–15分鐘</div>
 <div class="foodItem">🥩 <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%B8%E3%83%B3%E3%82%AE%E3%82%B9%E3%82%AB%E3%83%B3%E7%BE%8A%E7%BE%8A%E4%BA%AD%20%E5%87%BD%E9%A4%A8" target="_blank" rel="noopener">ジンギスカン羊羊亭</a>｜函館 Bay Area，📍約3.0km／開車約10分鐘</div>
@@ -195,6 +194,7 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 <p class="muted">📏 函館住宿已確認為「函館五稜郭微笑尊貴飯店」；距離以飯店地址與公開地圖／飯店資料估算，冬季積雪時步行時間可能增加。</p>
 </section>
 <section class="card"><h2>🚗 函館還車快速導航</h2><div class="quick"><a href="https://www.google.com/maps/search/?api=1&query=%E5%87%BD%E9%A4%A8%20%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E8%BF%94%E5%8D%B4" target="_blank" rel="noopener">🚗 函館還車 Maps</a></div></section><section id="weather" class="viewSection card"><h2>🌨️ 天氣決策</h2><div class="good">晴天／能見度佳：照原案，山景與夜景都可跑。</div><div class="warn">小雪：縮短山區停留，市區照跑。</div><div class="warn">大雪：優先取消羊蹄山、天狗山，減少跨區。</div><div class="bad">暴風雪／低能見度：不要硬開山路；就近住宿、改室內景點。</div></section>
+<section class="card"><h2>❄️ 暴風雪紅黃綠燈｜手動快速判斷</h2><div class="weatherPanel"><div class="weatherChoice"><b>目前路況</b><select id="manualRoadRisk" onchange="updateRoadRisk()"><option value="green">🟢 綠燈｜正常行程</option><option value="yellow">🟡 黃燈｜縮短山區行程</option><option value="red">🔴 紅燈｜取消山區／就近活動</option></select></div><div class="weatherChoice"><b>今日能見度</b><select id="visibilityRisk" onchange="updateRoadRisk()"><option value="good">良好</option><option value="fair">普通</option><option value="poor">很差</option></select></div></div><div id="roadAdvice" class="good" style="margin-top:10px">🟢 建議：照原行程，仍需隨時注意道路狀況。</div></section>
 
 <section id="parking" class="viewSection card"><h2>🅿️ 停車場控制中心｜費用＋隔夜＋滿位自動備援</h2>
 <div class="good"><b>🚗 使用方式：</b>每個景點都有「首選 → 備用1 → 備用2」。如果現場看到滿位，把狀態改成「🔴滿位」，系統會<b>自動把下一個可用停車場設成導航目標</b>。<br><span class="muted">⚠️ 即時空位不是由網頁自行判斷；「查空位」會開啟可提供滿空資訊的來源。停車費、台數、營業時間仍以現場標示為最終準則。</span></div>
@@ -203,7 +203,7 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 </section>
 
 
-<section id="control" class="viewSection active" class="card"><h2>🚗 北海道自駕控制台 2.0</h2>
+<section id="control" class="viewSection active card"><h2>🚗 北海道自駕控制台 2.0</h2>
 <div id="driveStatus" class="bigStatus good">🟢 今日先照原行程出發</div>
 <div class="grid">
 <div><div class="muted">行程進度</div><div id="controlPct" class="stat">0%</div></div>
@@ -230,7 +230,7 @@ nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:cente
 
 <section class="card"><h2>💴 快速日幣換算</h2><div class="muted">可自行修改匯率。預設 100 日圓 ≈ NT$21。</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><input id="jpyInput" type="number" min="0" placeholder="輸入日圓，例如 10000" oninput="updateFx()"><input id="fxRate" type="number" min="0" step="0.01" value="0.21" oninput="updateFx()"></div><div id="fxResult" class="bigStatus good" style="margin-top:8px">¥0 ≈ NT$0</div></section>
 
-<section id="emergency" class="viewSection" class="card emergency"><h2>🆘 日本自駕緊急資訊</h2><div class="quick">
+<section id="emergency" class="viewSection card emergency"><h2>🆘 日本自駕緊急資訊</h2><div class="quick">
 <a href="tel:110">🚓 警察 110</a><a href="tel:119">🚑 消防／救護 119</a>
 <a href="tel:#8139">🚗 JAF #8139</a><a href="https://www.google.com/maps/search/?api=1&query=函館市立函館病院" target="_blank" rel="noopener">🏥 函館醫院 Maps</a>
 </div><p class="muted">發生事故先確保人身安全；山區暴風雪不要硬開。</p></section>
@@ -284,7 +284,7 @@ render();renderTasks();renderSettlement();
 
 const dailyChecks=["確認今日天氣／降雪／能見度","確認雪胎、雪刷、刮雪板","油量與ETC確認","手機／eSIM／行動電源充足","確認今日住宿與導航","確認錢包、信用卡、日圓","確認車內行李與貴重物品"];const shoppingList=["白色戀人","ROYCE 生巧克力／洋芋片","六花亭","LeTAO 起司蛋糕","北菓樓","北海道限定零食","昆布／海產伴手禮","札幌／函館限定商品"];function renderControlExtras(){const dc=JSON.parse(localStorage.getItem("hokkaidoDailyChecks")||"null")||Array(dailyChecks.length).fill(false),sb=JSON.parse(localStorage.getItem("hokkaidoShopping")||"null")||Array(shoppingList.length).fill(false);const db=document.getElementById("dailyCheckBox"),sh=document.getElementById("shoppingBox");if(db){db.innerHTML="";dailyChecks.forEach((t,i)=>{const l=document.createElement("label");l.className="checkRow";l.innerHTML='<input type="checkbox" '+(dc[i]?"checked":"")+' onchange="toggleDaily('+i+',this.checked)">'+t;db.appendChild(l)})}if(sh){sh.innerHTML="";shoppingList.forEach((t,i)=>{const l=document.createElement("label");l.className="shoppingRow";l.innerHTML='<input type="checkbox" '+(sb[i]?"checked":"")+' onchange="toggleShopping('+i+',this.checked)"><span>'+t+'</span><span>'+ (sb[i]?"✅":"")+'</span>';sh.appendChild(l)})}const n=done.filter(Boolean).length;document.getElementById("controlDone").textContent=n;document.getElementById("controlPct").textContent=Math.round(n/taskList.length*100)+"%";document.getElementById("controlBar").style.width=Math.round(n/taskList.length*100)+"%"}function toggleDaily(i,v){const a=JSON.parse(localStorage.getItem("hokkaidoDailyChecks")||"null")||Array(dailyChecks.length).fill(false);a[i]=v;localStorage.setItem("hokkaidoDailyChecks",JSON.stringify(a));renderControlExtras()}function toggleShopping(i,v){const a=JSON.parse(localStorage.getItem("hokkaidoShopping")||"null")||Array(shoppingList.length).fill(false);a[i]=v;localStorage.setItem("hokkaidoShopping",JSON.stringify(a));renderControlExtras()}function updateFx(){const j=Number(document.getElementById("jpyInput").value)||0,r=Number(document.getElementById("fxRate").value)||0;document.getElementById("fxResult").textContent="¥"+new Intl.NumberFormat("ja-JP").format(j)+" ≈ NT$"+new Intl.NumberFormat("zh-TW").format(Math.round(j*r))}const oldRenderTasks=renderTasks;renderTasks=function(){oldRenderTasks();renderControlExtras()};renderControlExtras();updateFx();
 
-function updateRoadRisk(){const r=document.getElementById("roadRisk").value,v=document.getElementById("visibilityRisk").value,b=document.getElementById("roadAdvice");if(r==="red"||v==="poor"){b.className="bad";b.textContent="🔴 建議：取消羊蹄山、天狗山等山區行程，避免硬開；優先室內景點與就近住宿。"}else if(r==="yellow"||v==="fair"){b.className="warn";b.textContent="🟡 建議：縮短山區停留，降低車速，天黑前完成跨區移動。"}else{b.className="good";b.textContent="🟢 建議：照原行程，仍需隨時注意道路狀況。"}localStorage.setItem("hokkaidoRoadRisk",JSON.stringify({r,v}))}function renderRoadRisk(){const x=JSON.parse(localStorage.getItem("hokkaidoRoadRisk")||"null");if(x){document.getElementById("roadRisk").value=x.r;document.getElementById("visibilityRisk").value=x.v}updateRoadRisk()}function saveDrive(){const a=JSON.parse(localStorage.getItem("hokkaidoDrive")||"[]");a.push({day:document.getElementById("driveDay").value||"未填",km:Number(document.getElementById("driveKm").value)||0,time:document.getElementById("driveTime").value||"未填"});localStorage.setItem("hokkaidoDrive",JSON.stringify(a));renderDrive()}function renderDrive(){const a=JSON.parse(localStorage.getItem("hokkaidoDrive")||"[]"),b=document.getElementById("driveList");b.innerHTML=a.map((x,i)=>'<div class="item">🚗 <b>'+esc(x.day)+'</b>｜'+x.km+' km｜'+esc(x.time)+' <button class="btn danger" onclick="deleteDrive('+i+')">刪除</button></div>').join("")}function deleteDrive(i){const a=JSON.parse(localStorage.getItem("hokkaidoDrive")||"[]");a.splice(i,1);localStorage.setItem("hokkaidoDrive",JSON.stringify(a));renderDrive()}function saveTripExpense(){const a=JSON.parse(localStorage.getItem("hokkaidoTripExpenses")||"[]");a.push({name:document.getElementById("tripExpenseName").value||"未填",amount:Number(document.getElementById("tripExpenseAmount").value)||0,payer:document.getElementById("tripExpensePayer").value});localStorage.setItem("hokkaidoTripExpenses",JSON.stringify(a));renderTripExpenses()}function renderTripExpenses(){const a=JSON.parse(localStorage.getItem("hokkaidoTripExpenses")||"[]"),b=document.getElementById("tripExpenseList");b.innerHTML=a.map((x,i)=>'<div class="item">💴 '+esc(x.name)+'｜NT$ '+Number(x.amount).toLocaleString()+"｜"+esc(x.payer)+' <button class="btn danger" onclick="deleteTripExpense('+i+')">刪除</button></div>').join("");document.getElementById("tripExpenseTotal").textContent=yen(a.reduce((s,x)=>s+(Number(x.amount)||0),0))}function deleteTripExpense(i){const a=JSON.parse(localStorage.getItem("hokkaidoTripExpenses")||"[]");a.splice(i,1);localStorage.setItem("hokkaidoTripExpenses",JSON.stringify(a));renderTripExpenses()}renderRoadRisk();renderDrive();renderTripExpenses();
+function updateRoadRisk(){const r=document.getElementById("manualRoadRisk").value,v=document.getElementById("visibilityRisk").value,b=document.getElementById("roadAdvice");if(r==="red"||v==="poor"){b.className="bad";b.textContent="🔴 建議：取消羊蹄山、天狗山等山區行程，避免硬開；優先室內景點與就近住宿。"}else if(r==="yellow"||v==="fair"){b.className="warn";b.textContent="🟡 建議：縮短山區停留，降低車速，天黑前完成跨區移動。"}else{b.className="good";b.textContent="🟢 建議：照原行程，仍需隨時注意道路狀況。"}localStorage.setItem("hokkaidoRoadRisk",JSON.stringify({r,v}))}function renderRoadRisk(){const x=JSON.parse(localStorage.getItem("hokkaidoRoadRisk")||"null");if(x){document.getElementById("manualRoadRisk").value=x.r;document.getElementById("visibilityRisk").value=x.v}updateRoadRisk()}function saveDrive(){const a=JSON.parse(localStorage.getItem("hokkaidoDrive")||"[]");a.push({day:document.getElementById("driveDay").value||"未填",km:Number(document.getElementById("driveKm").value)||0,time:document.getElementById("driveTime").value||"未填"});localStorage.setItem("hokkaidoDrive",JSON.stringify(a));renderDrive()}function renderDrive(){const a=JSON.parse(localStorage.getItem("hokkaidoDrive")||"[]"),b=document.getElementById("driveList");b.innerHTML=a.map((x,i)=>'<div class="item">🚗 <b>'+esc(x.day)+'</b>｜'+x.km+' km｜'+esc(x.time)+' <button class="btn danger" onclick="deleteDrive('+i+')">刪除</button></div>').join("")}function deleteDrive(i){const a=JSON.parse(localStorage.getItem("hokkaidoDrive")||"[]");a.splice(i,1);localStorage.setItem("hokkaidoDrive",JSON.stringify(a));renderDrive()}function saveTripExpense(){const a=JSON.parse(localStorage.getItem("hokkaidoTripExpenses")||"[]");a.push({name:document.getElementById("tripExpenseName").value||"未填",amount:Number(document.getElementById("tripExpenseAmount").value)||0,payer:document.getElementById("tripExpensePayer").value});localStorage.setItem("hokkaidoTripExpenses",JSON.stringify(a));renderTripExpenses()}function renderTripExpenses(){const a=JSON.parse(localStorage.getItem("hokkaidoTripExpenses")||"[]"),b=document.getElementById("tripExpenseList");b.innerHTML=a.map((x,i)=>'<div class="item">💴 '+esc(x.name)+'｜NT$ '+Number(x.amount).toLocaleString()+"｜"+esc(x.payer)+' <button class="btn danger" onclick="deleteTripExpense('+i+')">刪除</button></div>').join("");document.getElementById("tripExpenseTotal").textContent=yen(a.reduce((s,x)=>s+(Number(x.amount)||0),0))}function deleteTripExpense(i){const a=JSON.parse(localStorage.getItem("hokkaidoTripExpenses")||"[]");a.splice(i,1);localStorage.setItem("hokkaidoTripExpenses",JSON.stringify(a));renderTripExpenses()}renderRoadRisk();renderDrive();renderTripExpenses();
 const parkingData=[
 {id:"shiroi",title:"Day 1｜白色戀人公園",items:[
 {name:"Times 白色戀人公園第2",info:"49台｜60分¥300｜24小時最大¥770｜24h入出庫",overnight:"可停跨日；24h最大¥770",map:"https://www.google.com/maps/dir/?api=1&destination=北海道札幌市西区宮の沢1条2-1",live:"https://times-info.net/P01-hokkaido/C107/park-detail-BUK0060957/",note:"✅ 已核實｜首選"},
@@ -401,10 +401,10 @@ function roadARDetect(ctx,w,h){
   ctx.fillStyle='#30d15833';ctx.beginPath();
   ctx.moveTo(sl[0]*yTop+sl[1],yTop);ctx.lineTo(sr[0]*yTop+sr[1],yTop);
   ctx.lineTo(sr[0]*yBot+sr[1],yBot);ctx.lineTo(sl[0]*yBot+sl[1],yBot);ctx.closePath();ctx.fill();
-  document.getElementById('arDetect').textContent='🟢 穩定偵測到左右道路線';
+  document.getElementById('arDetect').textContent='🟢 左右道路線穩定（僅供參考）';
  }else if(sl||sr){
   line(sl||sr,[18,12],'#30d158');
-  document.getElementById('arDetect').textContent='🟡 單側道路線（參考）';
+  document.getElementById('arDetect').textContent='🟡 只偵測到單側線（低信心）';
  }else{
   ctx.strokeStyle='#ff3b30';ctx.globalAlpha=.5;ctx.beginPath();ctx.moveTo(w*.5,yTop);ctx.lineTo(w*.5,yBot);ctx.stroke();ctx.globalAlpha=1;
   document.getElementById('arDetect').textContent='⚪ 未確認道路線，僅顯示方向參考';
