@@ -59,6 +59,25 @@ jobs:
           pathlib.Path('road_status.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
           PY
 
+      - name: Send Push notification for medium/high risk
+        if: success()
+        env:
+          NTFY_TOPIC: "hokkaido-321-9f7c2a4e6b8d1c5a0e3f7b9d2c6a8e1"
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          d=json.load(open('road_status.json'))
+          risk=d.get('risk')
+          if risk not in ('medium','high'):
+              print('No push needed')
+              raise SystemExit(0)
+          title='🚨 北海道大雪／道路風險' if risk=='high' else '🟠 北海道冬季道路提醒'
+          body=d.get('message','請查看北海道道路狀況')+'\\n'+d.get('recommendation','')
+          req=urllib.request.Request('https://ntfy.sh/'+os.environ['NTFY_TOPIC'],data=body.encode('utf-8'),method='POST',headers={'Title':title,'Priority':'high' if risk=='high' else 'default','Tags':'snowflake,warning','Click':'https://xip17492-art.github.io/321/hokkaido.html'})
+          urllib.request.urlopen(req,timeout=20).read()
+          print('Push sent:',risk)
+          PY
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
