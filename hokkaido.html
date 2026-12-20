@@ -23,11 +23,63 @@
 .alertModal.show{display:flex}.alertCard{max-width:520px;width:100%;background:#fff;border-radius:18px;padding:20px;color:#172033;box-shadow:0 15px 50px #0006}
 .alertCard h3{margin:0 0 8px}.alertBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.alertBtns button{border:0;border-radius:10px;padding:12px;font-weight:800}.alertPrimary{background:#b42318;color:#fff}.alertSecondary{background:#eef5fb;color:#1769aa}
 @media(max-width:650px){.liveGrid{grid-template-columns:1fr}.liveActions{grid-template-columns:1fr}}
+
+/* ===== 手機人性化 UI v2：少滑動、分頁式操作 ===== */
+html{scroll-behavior:smooth}body{padding-bottom:72px}
+header{padding:16px 14px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #0002}
+header h1{font-size:20px}.appTop{font-size:12px;opacity:.9}
+main{padding:8px;max-width:720px}
+nav{position:sticky;top:68px;z-index:19;display:flex;gap:6px;padding:7px;background:#fff;border-bottom:1px solid #dce4ee;box-shadow:0 2px 8px #0000000d}
+nav a{display:none}
+nav:before{content:'📍 今天';font-weight:800;font-size:13px;align-self:center;padding:5px 7px}
+#snowMonitor{margin-top:8px}
+.card{border-radius:14px;padding:13px;margin:8px 0}
+.sectionTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:9px 0}
+.sectionTabs button{border:1px solid #dce4ee;background:#fff;border-radius:12px;padding:10px 5px;font-weight:800;color:#35516c}
+.sectionTabs button.active{background:#1769aa;color:#fff;border-color:#1769aa}
+.viewSection{display:none}.viewSection.active{display:block}
+#plan.viewSection.active{display:block}
+#plan .card{display:none}
+#plan .card.dayActive{display:block}
+.dayTabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;position:sticky;top:112px;background:#f4f7fb;z-index:10}
+.dayTabs::-webkit-scrollbar{display:none}
+.dayTabs button{flex:0 0 auto;border:1px solid #dce4ee;background:#fff;border-radius:999px;padding:8px 12px;font-weight:800}
+.dayTabs button.active{background:#1769aa;color:#fff;border-color:#1769aa}
+.mobileBottom{position:fixed;bottom:0;left:0;right:0;height:66px;background:#fff;border-top:1px solid #dce4ee;z-index:100;display:grid;grid-template-columns:repeat(5,1fr);box-shadow:0 -4px 15px #00000012;padding-bottom:env(safe-area-inset-bottom)}
+.mobileBottom button{border:0;background:#fff;color:#536579;font-size:11px;font-weight:800}
+.mobileBottom button b{display:block;font-size:19px;line-height:23px}.mobileBottom button.active{color:#1769aa}
+.compactOnly{display:none}
+@media(max-width:650px){
+ .sectionTabs{grid-template-columns:repeat(4,1fr)}
+ .sectionTabs button{font-size:12px;padding:9px 2px}
+ .liveGrid{grid-template-columns:repeat(3,1fr)}
+ .liveBox{padding:8px 5px}.liveBox b{font-size:13px}
+ .liveActions{grid-template-columns:1fr 1fr}
+ .liveActions a,.liveActions button{font-size:12px;padding:9px 5px}
+ .desktop{display:none}
+}
+@media(min-width:651px){
+ .mobileBottom{display:none}
+ .sectionTabs{display:none}
+ .viewSection{display:block!important}
+}
 </style></head>
 <body>
 <header><h1>❄️ 北海道 7天6夜｜冬季自駕</h1><div>2026/12/21 10:55 新千歲 → 12/27 函館離境｜2人</div></header>
 <nav><a href="#control">🚗控制台</a><a href="#roadAR">📷道路AR</a><a href="#budget">💰預算</a><a href="#plan">🕐行程</a><a href="#weather">🌨️天氣</a><a href="#parking">🅿️停車</a><a href="#shopping">🛍️必買</a><a href="#tasks">☑️達成率</a><a href="#emergency">🆘緊急</a></nav>
-<main>
+<main><div class="sectionTabs" id="sectionTabs">
+<button data-view="control" class="active">🚗<br>控制台</button>
+<button data-view="plan">📅<br>行程</button>
+<button data-view="weather">🌨️<br>天氣</button>
+<button data-view="parking">🅿️<br>停車</button>
+<button data-view="budget">💰<br>費用</button>
+<button data-view="shopping">🛍️<br>採買</button>
+<button data-view="tasks">☑️<br>清單</button>
+<button data-view="emergency">🆘<br>備案</button>
+</div>
+<div class="dayTabs" id="dayTabs" style="display:none">
+<button data-day="1" class="active">D1</button><button data-day="2">D2</button><button data-day="3">D3</button><button data-day="4">D4</button><button data-day="5">D5</button><button data-day="6">D6</button><button data-day="7">D7</button>
+</div>
 <section id="snowMonitor" class="card snowPanel">
 <h2>❄️ 大雪／道路即時監控中心</h2>
 <div class="muted" style="color:#dbeeff">每小時自動更新；App 開啟期間會每 60 分鐘重新檢查，發現高風險會跳出「是否改走大雪備案」。</div>
@@ -57,13 +109,13 @@
 </div>
 </div>
 
-<section id="budget" class="card"><h2>💰 旅行預算｜可直接輸入金額</h2>
+<section id="budget" class="viewSection" class="card"><h2>💰 旅行預算｜可直接輸入金額</h2>
 <div class="grid"><div><div class="muted">總預算</div><div id="total" class="stat">NT$ 0</div></div><div><div class="muted">每人</div><div id="person" class="stat">NT$ 0</div></div><div><div class="muted">待補／預估</div><div id="pending" class="stat">NT$ 0</div></div></div>
 <div style="overflow:auto;margin-top:12px"><table><thead><tr><th class="costName">項目</th><th class="costAmt">總額 NT$</th><th class="desktop">每人</th><th class="costStatus">狀態</th><th class="delete">刪除</th></tr></thead><tbody id="costs"></tbody></table></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" onclick="addCost()">＋新增項目</button><button class="btn" onclick="save()">💾儲存</button><button class="btn" onclick="resetData()">↺恢復初始</button></div>
 <p class="muted">金額欄位可直接點擊輸入；資料會保存在這支 iPhone 的 Safari。建議用 Safari 網址開啟，不要用「檔案」預覽。</p></section>
 
-<section id="settlement" class="card"><h2>💰 兩人即時結算｜目前誰支付多少</h2>
+<section id="settlement" class="viewSection" class="card"><h2>💰 兩人即時結算｜目前誰支付多少</h2>
 <div class="grid">
 <div><div class="muted">我目前已支付</div><div id="mePaid" class="stat">NT$ 0</div></div>
 <div><div class="muted">孫寶目前已支付</div><div id="sbPaid" class="stat">NT$ 0</div></div>
@@ -84,7 +136,7 @@
 </div>
 </section>
 
-<section id="plan"><h2>🕐 每日行程</h2>
+<section id="plan" class="viewSection"><h2>🕐 每日行程</h2>
 <div class="card"><h2>Day 1｜12/21 新千歲 → 札幌</h2><div class="route">CTS 10:55 → 租車 → 白色戀人公園 → 北海道神宮 → 大通 → 狸小路</div><div class="item"><span class="time">10:55</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8D%83%E6%AD%B2%E6%A9%9F%E5%A0%B4">抵達新千歲、入境取行李</a></div><div class="item"><span class="time">11:40</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%8D%83%E6%AD%B2%E6%A9%9F%E5%A0%B4%20%E7%A7%9F%E8%BB%8A">租車、確認雪胎／車況</a></div><div class="item"><span class="time">14:30</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E8%89%B2%E6%88%80%E4%BA%BA%E5%85%AC%E5%9C%92%20%E6%9C%AD%E5%B9%8C">白色戀人公園</a></div><div class="item"><span class="time">16:20</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%E7%A5%9E%E5%AE%AE%20%E6%9C%AD%E5%B9%8C">北海道神宮</a></div><div class="item"><span class="time">17:40</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%20%E6%9C%AD%E5%B9%8C">大通公園</a></div><div class="item"><span class="time">19:10</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E7%8B%B8%E5%B0%8F%E8%B7%AF%E5%95%86%E5%BA%97%E8%A1%97%20%E6%9C%AD%E5%B9%8C">狸小路晚餐／採買</a></div></div>
 <div class="card"><h2>Day 2｜12/22 小樽</h2><div class="route">札幌 → 船見坂 → 小樽運河 → 堺町／童話十字路口 → 天狗山 → 札幌</div><div class="item"><span class="time">09:45</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E8%88%B9%E8%A6%8B%E5%9D%82%20%E5%B0%8F%E6%A8%BD">船見坂</a></div><div class="item"><span class="time">10:30</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3%20%E5%A0%BA%E7%94%BA%E9%80%9A%E3%82%8A">小樽運河、堺町</a></div><div class="item"><span class="time">13:30</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3">午餐</a></div><div class="item"><span class="time">16:00</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%A8%BD%E5%A4%A9%E7%8B%97%E5%B1%B1">天狗山，視能見度決定</a></div><div class="item"><span class="time">19:00</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%AD%E5%B9%8C%E7%AB%99">回札幌</a></div></div>
 <div class="card"><h2>Day 3｜12/23 札幌</h2><div class="route">二條市場 → 北海道廳舊本廳舍 → 札幌站 → 大通 → 藻岩山</div><div class="item"><span class="time">08:30</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%8C%E6%A2%9D%E5%B8%82%E5%A0%B4%20%E6%9C%AD%E5%B9%8C">二條市場</a></div><div class="item"><span class="time">10:15</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%E5%BB%B3%E8%88%8A%E6%9C%AC%E5%BB%B3%E8%88%8D%20%E6%9C%AD%E5%B9%8C">北海道廳舊本廳舍</a></div><div class="item"><span class="time">11:30</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%AD%E5%B9%8C%E7%AB%99">札幌站、午餐</a></div><div class="item"><span class="time">17:30</span><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E8%97%BB%E5%B2%A9%E5%B1%B1%20%E6%9C%AD%E5%B9%8C">藻岩山，視天候決定</a></div></div>
@@ -97,7 +149,7 @@
 <section class="card"><h2>❄️ 暴風雪紅黃綠燈｜手動快速判斷</h2><div class="weatherPanel"><div class="weatherChoice"><b>目前路況</b><select id="roadRisk" onchange="updateRoadRisk()"><option value="green">🟢 綠燈｜正常行程</option><option value="yellow">🟡 黃燈｜縮短山區行程</option><option value="red">🔴 紅燈｜取消山區／就近活動</option></select></div><div class="weatherChoice"><b>今日能見度</b><select id="visibilityRisk" onchange="updateRoadRisk()"><option value="good">良好</option><option value="fair">普通</option><option value="poor">很差</option></select></div></div><div id="roadAdvice" class="good" style="margin-top:10px">🟢 建議：照原行程，仍需隨時注意道路狀況。</div></section>
 <section class="card"><h2>🚗 每日駕駛快速紀錄</h2><div class="expenseRow"><input id="driveDay" placeholder="例如 Day 4"><input id="driveKm" type="number" min="0" placeholder="公里"><input id="driveTime" placeholder="例如 3小時20分"><button class="btn" onclick="saveDrive()">儲存</button></div><div id="driveList"></div></section>
 <section class="card"><h2>⛽ 加油／停車／ETC 紀錄</h2><div class="expenseRow"><input id="tripExpenseName" placeholder="項目"><input id="tripExpenseAmount" type="number" min="0" placeholder="NT$"><select id="tripExpensePayer"><option>我</option><option>孫寶</option></select><button class="btn" onclick="saveTripExpense()">新增</button></div><div id="tripExpenseList"></div><div style="margin-top:10px">目前旅行新增支出：<span id="tripExpenseTotal" class="expenseTotal">NT$0</span></div></section>
-<section id="hotels" class="card"><h2>🏨 三間住宿｜一鍵導航＋周邊餐飲</h2>
+<section id="hotels" class="viewSection" class="card"><h2>🏨 三間住宿｜一鍵導航＋周邊餐飲</h2>
 <div class="hotelGrid">
 <div class="hotelCard">
 <h3>🏨 12/21–12/24｜狸小路格蘭貝爾飯店</h3>
@@ -144,16 +196,16 @@
 </div>
 <p class="muted">📏 函館住宿已確認為「函館五稜郭微笑尊貴飯店」；距離以飯店地址與公開地圖／飯店資料估算，冬季積雪時步行時間可能增加。</p>
 </section>
-<section class="card"><h2>🚗 函館還車快速導航</h2><div class="quick"><a href="https://www.google.com/maps/search/?api=1&query=%E5%87%BD%E9%A4%A8%20%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E8%BF%94%E5%8D%B4" target="_blank" rel="noopener">🚗 函館還車 Maps</a></div></section><section id="weather" class="card"><h2>🌨️ 天氣決策</h2><div class="good">晴天／能見度佳：照原案，山景與夜景都可跑。</div><div class="warn">小雪：縮短山區停留，市區照跑。</div><div class="warn">大雪：優先取消羊蹄山、天狗山，減少跨區。</div><div class="bad">暴風雪／低能見度：不要硬開山路；就近住宿、改室內景點。</div></section>
+<section class="card"><h2>🚗 函館還車快速導航</h2><div class="quick"><a href="https://www.google.com/maps/search/?api=1&query=%E5%87%BD%E9%A4%A8%20%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E8%BF%94%E5%8D%B4" target="_blank" rel="noopener">🚗 函館還車 Maps</a></div></section><section id="weather" class="viewSection" class="card"><h2>🌨️ 天氣決策</h2><div class="good">晴天／能見度佳：照原案，山景與夜景都可跑。</div><div class="warn">小雪：縮短山區停留，市區照跑。</div><div class="warn">大雪：優先取消羊蹄山、天狗山，減少跨區。</div><div class="bad">暴風雪／低能見度：不要硬開山路；就近住宿、改室內景點。</div></section>
 
-<section id="parking" class="card"><h2>🅿️ 停車場控制中心｜費用＋隔夜＋滿位自動備援</h2>
+<section id="parking" class="viewSection" class="card"><h2>🅿️ 停車場控制中心｜費用＋隔夜＋滿位自動備援</h2>
 <div class="good"><b>🚗 使用方式：</b>每個景點都有「首選 → 備用1 → 備用2」。如果現場看到滿位，把狀態改成「🔴滿位」，系統會<b>自動把下一個可用停車場設成導航目標</b>。<br><span class="muted">⚠️ 即時空位不是由網頁自行判斷；「查空位」會開啟可提供滿空資訊的來源。停車費、台數、營業時間仍以現場標示為最終準則。</span></div>
 <div class="good" style="background:#fff8e6"><b>🔎 本次校正：</b>已重新逐項核對官方／停車營運商資料，刪除「天狗山150台第二停車場」、「登別地獄谷第3停車場」等無法成立或錯誤資料；並修正函館芸術ホール台數、函館朝市P&R、SDC宮之澤夜間進出等資訊。</div>
 <div id="parkingList" style="margin-top:10px"></div>
 </section>
 
 
-<section id="control" class="card"><h2>🚗 北海道自駕控制台 2.0</h2>
+<section id="control" class="viewSection active" class="card"><h2>🚗 北海道自駕控制台 2.0</h2>
 <div id="driveStatus" class="bigStatus good">🟢 今日先照原行程出發</div>
 <div class="grid">
 <div><div class="muted">行程進度</div><div id="controlPct" class="stat">0%</div></div>
@@ -173,20 +225,20 @@
 </div>
 </section>
 
-<section id="dailycheck" class="card"><h2>📋 每日出發前檢查</h2><div id="dailyCheckBox"></div></section>
+<section id="dailycheck" class="viewSection" class="card"><h2>📋 每日出發前檢查</h2><div id="dailyCheckBox"></div></section>
 
-<section id="shopping" class="card"><h2>🛍️ 北海道必買清單</h2><div class="muted">點選完成後會保存在這支 iPhone 的 Safari。</div><div id="shoppingBox" style="margin-top:8px"></div></section>
+<section id="shopping" class="viewSection" class="card"><h2>🛍️ 北海道必買清單</h2><div class="muted">點選完成後會保存在這支 iPhone 的 Safari。</div><div id="shoppingBox" style="margin-top:8px"></div></section>
 
 <section class="card"><h2>💴 快速日幣換算</h2><div class="muted">可自行修改匯率。預設 100 日圓 ≈ NT$21。</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><input id="jpyInput" type="number" min="0" placeholder="輸入日圓，例如 10000" oninput="updateFx()"><input id="fxRate" type="number" min="0" step="0.01" value="0.21" oninput="updateFx()"></div><div id="fxResult" class="bigStatus good" style="margin-top:8px">¥0 ≈ NT$0</div></section>
 
-<section id="emergency" class="card emergency"><h2>🆘 日本自駕緊急資訊</h2><div class="quick">
+<section id="emergency" class="viewSection" class="card emergency"><h2>🆘 日本自駕緊急資訊</h2><div class="quick">
 <a href="tel:110">🚓 警察 110</a><a href="tel:119">🚑 消防／救護 119</a>
 <a href="tel:#8139">🚗 JAF #8139</a><a href="https://www.google.com/maps/search/?api=1&query=函館市立函館病院" target="_blank" rel="noopener">🏥 函館醫院 Maps</a>
 </div><p class="muted">發生事故先確保人身安全；山區暴風雪不要硬開。</p></section>
-<section id="tasks" class="card"><h2>☑️ 達成率</h2><div class="grid"><div><div class="muted">總任務</div><div id="taskTotal" class="stat">0</div></div><div><div class="muted">完成</div><div id="taskDone" class="stat">0</div></div><div><div class="muted">完成率</div><div id="taskPct" class="stat">0%</div></div></div><div id="tasksBox" style="margin-top:12px"></div></section>
+<section id="tasks" class="viewSection" class="card"><h2>☑️ 達成率</h2><div class="grid"><div><div class="muted">總任務</div><div id="taskTotal" class="stat">0</div></div><div><div class="muted">完成</div><div id="taskDone" class="stat">0</div></div><div><div class="muted">完成率</div><div id="taskPct" class="stat">0%</div></div></div><div id="tasksBox" style="margin-top:12px"></div></section>
 <section class="card"><h2>🧤 冬季必備</h2><div>暖暖包、防水雪靴、防滑鞋底、手套、帽子、脖圍、行動電源；取車時確認雪胎、雪刷、刮雪板、玻璃清潔用品。</div></section>
 
-<section id="roadAR" class="card"><h2>📷 北海道冬季道路 AR 辨識</h2>
+<section id="roadAR" class="viewSection" class="card"><h2>📷 北海道冬季道路 AR 辨識</h2>
 <div class="warn"><b>實驗功能：</b>用手機鏡頭即時抓取道路邊界／中央分隔線，畫出輔助線。雪、積雪覆蓋、反光、夜間與彎道都可能造成誤判；<b>請由乘客操作，駕駛中不要手持手機。</b></div>
 <div class="arWrap" style="margin-top:10px"><video id="arVideo" class="arVideo" playsinline autoplay muted></video><canvas id="arCanvas" class="arCanvas"></canvas><div class="arHud"><span id="arState">尚未啟動</span><span id="arDetect">等待鏡頭</span></div></div>
 <div class="arBtns"><button onclick="startRoadAR()">▶ 開啟鏡頭</button><button onclick="switchRoadAR()" class="alt">🔄 切換前後鏡頭</button><button onclick="stopRoadAR()" class="alt">⏹ 關閉</button></div>
@@ -394,4 +446,10 @@ window.addEventListener('load',()=>{
  const b=document.createElement('button');b.className='btn';b.textContent='🔔 啟用大雪提醒';b.onclick=enableRoadNotifications;
  const a=document.querySelector('#snowMonitor .liveActions');if(a)a.appendChild(b);
 });
-</script></body></html>
+</script><div class="mobileBottom" id="mobileBottom">
+<button data-view="control" class="active"><b>🚗</b>首頁</button>
+<button data-view="plan"><b>📅</b>行程</button>
+<button data-view="weather"><b>🌨️</b>天氣</button>
+<button data-view="parking"><b>🅿️</b>停車</button>
+<button data-view="emergency"><b>🆘</b>備案</button>
+</div></body></html>
