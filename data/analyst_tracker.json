@@ -3053,7 +3053,9 @@
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5EUVNMV3Jfbmk5R3BtS3ZiTVUwU25uRlZPUzE3R194NmNLbU5pLVVHYVcwUS1CZS1tb045TzV1TzV2RGpkajN3VUowTmI4aFpkaXVaLXJ3?oc=5",
       "published": "Tue, 25 Aug 2026 07:00:00 GMT",
       "analyst": null,
-      "codes": [],
+      "codes": [
+        "5314"
+      ],
       "article_date": "2026-08-25",
       "results": []
     },
@@ -3071,7 +3073,11 @@
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBoa1VESmFSaHpqQmVqU0RVdlgzVGR6TlJlVWNFSkpkeEZEQUJjTk40UHVtdFdlWWFDYkFjeFJ2ZWp6ZTktaTVQWFRCenV2VHJYZkFIel9R?oc=5",
       "published": "Tue, 18 Aug 2026 07:00:00 GMT",
       "analyst": null,
-      "codes": [],
+      "codes": [
+        "3081",
+        "3363",
+        "3163"
+      ],
       "article_date": "2026-08-18",
       "results": []
     },
@@ -5216,7 +5222,9 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9TTGNuaGtKclViOWV1LTVzXzgtSG5HeUh2OFdzNmFjMVh1UGowZGVFTVhkYXJDRE1hejZObHEzUDhyX2pvbF8xNTFDbkl3NkJQR1ZHU0EtVko?oc=5",
       "published": "Mon, 05 Oct 2026 07:00:00 GMT",
       "analyst": null,
-      "codes": [],
+      "codes": [
+        "3491"
+      ],
       "article_date": "2026-10-05",
       "results": []
     },
@@ -5764,6 +5772,161 @@
       "analyst": null,
       "codes": [],
       "article_date": "2026-09-11",
+      "results": []
+    },
+    {
+      "title": "華爾街分析師最新報告：Altria、CoreWeave等多檔股票獲升級，市場反彈勢頭強勁！ - CMoney投資網誌",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNSDVGa1BoMXN5MTdSVTgxb3F1eENFU0NBYVFPS1A3cEE5cVJCaEI1RnB6SXJpUDRPOGtXVnllcm1XVXlZdG1nV0JRVjY5N3hldjIwOFF2R1E2Nll1ODFJSVNLOVgxWENwWWhFc09TcDc0UW0xZi05aW5CWmtzU2FiVE1tazNLeU5uM25Ga1Fn?oc=5",
+      "published": "Wed, 22 Jul 2026 07:00:00 GMT",
+      "analyst": "最新報告",
+      "codes": [],
+      "article_date": "2026-07-22",
+      "results": []
+    },
+    {
+      "title": "GameStop股價激增4%！Cohen透露購買百萬股，市場反應熱烈-CMoney 研究員 - CMoney投資網誌",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOdzZiQVVmNVplRmVLalI4WFpFTGcwUTYzVnE5Nzc5bnczbUI0QkNZM1RjMGJqX3FYSWp2WHc5RXBlVDhkTURxSkRTZTdrdFZBeThxNFhMaWNxRFhCemJ1ZDBZN3hfWmtGbEQ3N2tXMzAtajV0WVpueDE1LXNkcmVtdFU0R0laZWFoY1VsRjln?oc=5",
+      "published": "Fri, 11 Sep 2026 07:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-09-11",
+      "results": []
+    },
+    {
+      "title": "【投顧維他命】郭哲榮分析師：記憶體「無法無天」！從「冠軍單曲」到「雨露均霑」的暴賺劇本 - vocus.cc",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9GV0RZbEFkVHVRU0RlOThXQWZBVGw2dFZJUUx4RmNTWWYyTTVLaWt0R0dBWFh3SjdmSWZFSF9meEhqSFNKZzBXMVU4R3c1U1dwXzY1NlhQdHVaZGZtOEHSAWNBVV95cUxQQmhJWEhhWVlFMU9oSDNVZVU1U0FUR0lkR3lYUm5sdzR4b21xUmFhaFVPWmxjaFJQWm94eXhSTlQySllGeXpDTWtlWEludG1sVENtbjE4OUFBaGdXN1ZBNmtFT1U?oc=5",
+      "published": "Thu, 08 Jan 2026 08:00:00 GMT",
+      "analyst": "維他命",
+      "codes": [],
+      "article_date": "2026-01-08",
+      "results": []
+    },
+    {
+      "title": "光輝10月怎麼買？國泰期貨分析師點名大黑馬名單國巨、群創、環球晶都入列- 證券 - 工商時報",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5jSXZZUV9YNGdPT2lILThQRXFaeWV4QXJkeXFkZks2NXJlRHhucE5aRzlHNS1ZUTlvUlhHR2pweW8yUS1KbEJzZGtRMTNSZUdlOTM0WnhOMUVmNFVURlBZ?oc=5",
+      "published": "Sun, 04 Oct 2026 07:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-10-04",
+      "results": []
+    },
+    {
+      "title": "聖誕行情變「剩淡」！台股跌破季線又量縮不妙？ 分析師曝個股全數停損：改抱這3檔月配ETF - 基金 - 旺得富理財網",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1BNTc4YTE0WGFQTWV0SHpzSXhCbFZra1ctOFppMHgydUMyeE1VY1dOUmdpNkVTYkpmVmZpdG14UUFfVnhpOVJBVURvTW5RTW0zTDJmdDlyQjllMmRJWndJR29OQ2F2VEhNVkE?oc=5",
+      "published": "Sat, 12 Dec 2026 08:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-12-12",
+      "results": []
+    },
+    {
+      "title": "【首席分析師追蹤報告】威剛(3260)：低價庫存推升2026獲利巔峰，注意2027報價反轉｜slowbrew allin - 方格子 - vocus.cc",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE8zWXAxTjBOLVJLM0w4S0ZSSVh1dWdRQ29jcVVHcU5OMnVKVElYQ3RqejRKNVdIUGxSYUlfdEJMV0UzM3VHSkM0amFfVlRJR09WZVhQUC1WNFVsSG9xLXfSAWNBVV95cUxOWFdEMzB1Rm0tY0lPbkVwQjlIUWpCTnBMLXdBbkZXWWt2aUFDekladnZJQ2p0alkxbkcwU29DXzFUZS1ENEVwejdDVEpnbVkwZ1ltS01fTlk2d1lZcVdMSUVPbzA?oc=5",
+      "published": "Tue, 17 Mar 2026 07:00:00 GMT",
+      "analyst": "追蹤報告",
+      "codes": [
+        "3260",
+        "2027"
+      ],
+      "article_date": "2026-03-17",
+      "results": [
+        {
+          "code": "2027",
+          "t3_return": 0.27,
+          "win": false
+        }
+      ]
+    },
+    {
+      "title": "台股翻身戰3／台積電竟不是首選！連乾文更看好聯發科 背後原因曝 - 三立新聞",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1LaVJuTDZKMk9EU1NvS0IzYVNhaWdZS0dQVk1FcFBFb1dyOXFvMzF5ME02MTJGdmVJWDAwYTdZYXBXV2xadkt2RVBOWQ?oc=5",
+      "published": "Thu, 17 Dec 2026 23:59:59 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-12-17",
+      "results": []
+    },
+    {
+      "title": "一片慘綠中分析師看好3大類股　記憶體有望成為台股「救世主」 - NOWnews今日新聞",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9uMWRBd1dwQzR4NWNtYjJKU1Jvb0lTSklmZzRqb0tCTWE4VlA0ZnZQRG9DUVVub1AzT0hWTUZmb3I1Wjh4ME1iLWlaWDDSAVJBVV95cUxOcW8yZE83YlRXSVBGRWRNVGdwdzNUOV9zZ1Z3RnNLMHNET0Q2NjlVX0NvSUEtbmwxRGxpaXFNMTdXZFFWVFIySjlYeEhUT0NkNEZ3?oc=5",
+      "published": "Fri, 06 Nov 2026 08:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-11-06",
+      "results": []
+    },
+    {
+      "title": "滿手AI慘被套？杜金龍指路：兩大王牌股穩抱到2028 - Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMitgJBVV95cUxNLXFMOFRGTm9PdktKdnlqem1CU24yanM4OWMxNUZyekxJNVFXMEdXcF8wTXZ6RXhJMWQxWkdYT05MVjBZdF9HdWV5Q29sbUZsU1hQYXdrUXhLRlJjVEV4S085Q2RvV1g5MThLcGhXd1ZXakI3M29ITkNTRUMxeDlneHpZcFI4bVNYRTR3ZTgyMnV0RXd6NzZnMEhjOGFkb0FKbHJiUWFhbTd3Qmh4dWx4Um1EM25kX3cyMmI4LWVUMUVTQ2FtTHdINTA3QUFncnl1enNIV0R4dmlQdUJJbXIzSVBsLXpZUThVM2VZZXFsY2hTaG15ZlEyeXVqQnpUOFoxOFVEYVdQZzdhS0kwNm9fbGdMb0s5NEpfQW1MSWI4Wjgxc3RHSWRHN1RFVW53R0NKaUpZN3hn?oc=5",
+      "published": "Mon, 12 Oct 2026 07:00:00 GMT",
+      "analyst": null,
+      "codes": [
+        "2028"
+      ],
+      "article_date": "2026-10-12",
+      "results": []
+    },
+    {
+      "title": "家得寶Q3業績亮眼、執行長交接在即 分析師看好市場份額擴張但警示估值與運費逆風 - CMoney投資網誌",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQYU9GckVQWER6cDZhX0pvMHFmaG1QYUVKVEhHcmh4aUk5Nl9MWExoTW5qdG9WMlM5M2t3LTFBTnJPVklENkdUekh0OXhVeEV0WlJBdXdUSk9aS181V05BZ3VyQklxYU5qZEs1cUxzQWlmTU4xcEtwMXlSeElqZFZTRjZLN2VIN3JmdlU1em5B?oc=5",
+      "published": "Wed, 18 Nov 2026 08:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-11-18",
+      "results": []
+    },
+    {
+      "title": "AI股不再是華爾街寵兒？最受追捧股票跑輸冷門股、創近30年極端紀錄 - 鉅亨網",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBCWTlQb3ZrbVRkSnNYQVpteWdXWnNhb0ZpYUY4REgyYzZFUzBKQ3E1X0tzaThjVkRtTkFyUVZYTXRnRklQbTJ2R2VDVV85aVU?oc=5",
+      "published": "Wed, 04 Nov 2026 08:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-11-04",
+      "results": []
+    },
+    {
+      "title": "【即時新聞】甲骨文(ORCL)違約交換狂飆287%，AI巨頭恐遭降至垃圾級引爆市場震撼彈！ - CMoney投資網誌",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZHU5UzNDVC15WVl3cHlXTVlVSk1xaTNfT2pIalJJM3hGVHc1Ykp1Sm1xRno4STZCakVjWTlmaG9XdEtVdTR6NXZDR1JKMWhFRmpJNmpqTGtSUkVJUmlzbU93T3BUU0tlaGhPSEtnM0ZWYTJrcFk4TlV1MnlIQjRMc0RhVUNRaXVxRDlkSnlBcEs?oc=5",
+      "published": "Mon, 19 Oct 2026 07:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-10-19",
+      "results": []
+    },
+    {
+      "title": "Rubrik第二季業績超預期！分析師看好長期增長潛力，股價卻下跌6%！ - CMoney投資網誌",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNOHNCemd2OEc2R1Ixbi1wYjF5bjdPR2JRcU9OMjNJdC12WURnVmtYT3l4ZEhSLWlIR0ZmRlZUUGJRNnFjM1pNN29ycXB2QjI5N21QQ1JLQkNiUDF1Sl9WWTVCWlR1OGVhMUZ6TThRWGxMdlVvb1JwS2tkQ1FmamZHZm5SaU9sNVdkclB1Yi1n?oc=5",
+      "published": "Fri, 28 Aug 2026 07:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-08-28",
+      "results": []
+    },
+    {
+      "title": "【即時新聞】美國8月通膨達3.4%！聯準會(Fed)下週升息一碼機率增，無懼油價狂飆AI概念股迎爆發？ - CMoney投資網誌",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNeWxFZktQd01Hc1AzcVFpNl90MVVpQk1COGVNT0QyYmNhdklrb0ZzSEo0Y3FNeXJrRHFRTDRmcEpxVkZuVkluNXh5UVdUQVA1UFVPa0FZN3NxT0ZjcHpmNHl4SERpcno3UEtPYU9WRkhuVVFPN05LOHg2Y2RuMlpGTHJiMXp0cTZocktQaVNaLVg?oc=5",
+      "published": "Fri, 11 Sep 2026 07:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-09-11",
+      "results": []
+    },
+    {
+      "title": "新墨西哥州裁定Meta支付5.67億美元，社交媒體或面臨重大變革！-CMoney 研究員 - CMoney投資網誌",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNNW9pZk9UVzhtQVVFRTJmU3JBY0RWbTR0aTVmXzN2aGdVTzgwb0NwWEJHUWNIY093eVRKWFBoMkIwQk0yM2c5RVpfV1B1MUVJZlhDT2dvc1Z3Q293bkk2ZnJDX0dnYjFsQ2dPd1R0M0ZxWXNLTlFjTkl4ZTViNER6a0RSQ1ZSYWxxclpKNHFR?oc=5",
+      "published": "Fri, 07 Aug 2026 07:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-08-07",
+      "results": []
+    },
+    {
+      "title": "投資者看過來！100美元可買入的AI記憶體ETF，潛力無限！-CMoney 研究員 - CMoney投資網誌",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQdTlsQk1IdDlRMC1QcjVXRWZtd2x3NzZGYjYxdVVoWW4waWc3R3RzYWtSQ3c0RS1tNTBnbEYxTGl0UllYbkI5X1NFcjg5Y000bDV0d2c3Y2llVjc4N3NKWnVNUVBicHRuTDhwcTFXRlVJeHZ2UGZLenlIQUZSSUFoOXlGOTMxdFhHTDhGaXFn?oc=5",
+      "published": "Sat, 25 Jul 2026 07:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-07-25",
       "results": []
     }
   ],
@@ -6327,8 +6490,38 @@
       "stocks": {},
       "win_rate": null,
       "confidence": "樣本不足"
+    },
+    "最新報告": {
+      "recommendations": 0,
+      "measurable": 0,
+      "wins": 0,
+      "avg_return": null,
+      "stocks": {},
+      "win_rate": null,
+      "confidence": "樣本不足"
+    },
+    "維他命": {
+      "recommendations": 0,
+      "measurable": 0,
+      "wins": 0,
+      "avg_return": null,
+      "stocks": {},
+      "win_rate": null,
+      "confidence": "樣本不足"
+    },
+    "追蹤報告": {
+      "recommendations": 2,
+      "measurable": 1,
+      "wins": 0,
+      "avg_return": 0.27,
+      "stocks": {
+        "3260": 1,
+        "2027": 1
+      },
+      "win_rate": 0.0,
+      "confidence": "樣本不足"
     }
   },
-  "last_scan": "2026-12-24T17:25+00:00",
+  "last_scan": "2026-12-25T17:22+00:00",
   "method": "僅接受明確可辨識的分析師姓名＋存在於當期股票資料的4位代號；以文章日期後第3個交易日收盤相對報酬計算，未完成T+3不計入勝率。"
 }
