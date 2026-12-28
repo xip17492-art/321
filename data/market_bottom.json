@@ -1,6 +1,6 @@
 {
   "version": "3.6",
-  "generated_at": "2026-12-25T17:24+00:00",
+  "generated_at": "2026-12-28T20:58+00:00",
   "source": "TAIEX daily history via Yahoo Finance chart API; margin via TWSE MI_MARGN official report",
   "latest": {
     "date": "2026-12-24",
