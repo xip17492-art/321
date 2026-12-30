@@ -3053,7 +3053,9 @@
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5EUVNMV3Jfbmk5R3BtS3ZiTVUwU25uRlZPUzE3R194NmNLbU5pLVVHYVcwUS1CZS1tb045TzV1TzV2RGpkajN3VUowTmI4aFpkaXVaLXJ3?oc=5",
       "published": "Tue, 25 Aug 2026 07:00:00 GMT",
       "analyst": null,
-      "codes": [],
+      "codes": [
+        "5314"
+      ],
       "article_date": "2026-08-25",
       "results": []
     },
@@ -3071,7 +3073,11 @@
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBoa1VESmFSaHpqQmVqU0RVdlgzVGR6TlJlVWNFSkpkeEZEQUJjTk40UHVtdFdlWWFDYkFjeFJ2ZWp6ZTktaTVQWFRCenV2VHJYZkFIel9R?oc=5",
       "published": "Tue, 18 Aug 2026 07:00:00 GMT",
       "analyst": null,
-      "codes": [],
+      "codes": [
+        "3081",
+        "3363",
+        "3163"
+      ],
       "article_date": "2026-08-18",
       "results": []
     },
@@ -5216,7 +5222,9 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9TTGNuaGtKclViOWV1LTVzXzgtSG5HeUh2OFdzNmFjMVh1UGowZGVFTVhkYXJDRE1hejZObHEzUDhyX2pvbF8xNTFDbkl3NkJQR1ZHU0EtVko?oc=5",
       "published": "Mon, 05 Oct 2026 07:00:00 GMT",
       "analyst": null,
-      "codes": [],
+      "codes": [
+        "3491"
+      ],
       "article_date": "2026-10-05",
       "results": []
     },
@@ -5817,6 +5825,7 @@
       "published": "Tue, 17 Mar 2026 07:00:00 GMT",
       "analyst": "追蹤報告",
       "codes": [
+        "3260",
         "2027"
       ],
       "article_date": "2026-03-17",
@@ -6044,6 +6053,104 @@
       "analyst": null,
       "codes": [],
       "article_date": "2026-08-18",
+      "results": []
+    },
+    {
+      "title": "分享近期熱門股票與分析 2026 08/11 - vocus.cc",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA2bWxfd1pnQVM4UjBtME5IWUVpZEUxV2VVejF1QjB4UDc1dFBVdlVXZW1GQmRjOHpYR3gtWDlrVkdCODd1S3FEMW5FYzk0V3ZwVnlmWHFYWDBiWVFwZHfSAWNBVV95cUxORHZnM2pEQnVaelFJMVQyOS02RzVBZW9hSTFDUW5fVVBmdDBOMXNpMUVHbFlGR2JUakF2dVdual91eVM0anpXZDlrTk5rTXlGQ3NaQ01JTmtMLTJPRS1nWS1rRUE?oc=5",
+      "published": "Wed, 12 Aug 2026 07:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-08-12",
+      "results": []
+    },
+    {
+      "title": "【工具公開】我做了一個 GPT：美股 × 台股 ETF 策略分析師｜柴柴紀諒（Ben） - 方格子 - vocus.cc",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBObWUtRW1DMzVsOERYY0VHbzJjZXVXeXFEQVBUdHlNTUhQakJBaWtTT0FMM2lFdWhXUTJhU01XX1lmbEk1THIxRlFnYUkyVmpzY200dDI4SEloNFlHUXfSAWNBVV95cUxQejFTSVprY3RfU3c5RGhlcVY5Wngyb0RiYlgtLUY0aFpRUHpuQ2NNQlVKWVFYemtWYWdoWUxMRWdMRjVpMXY2QV9ZSUdJSlNWbTB3a05ZaEplVnVrS1pOSVV6SXc?oc=5",
+      "published": "Fri, 20 Feb 2026 08:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-02-20",
+      "results": []
+    },
+    {
+      "title": "【投顧維他命】郭哲榮分析師：記憶體 F4 全面休克！是「航運慘劇 2.0」還是「技術性假死」？ - vocus.cc",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBtSngtRkwxSDRVbjdSOXJmTjExS1Zlb0pONkRNa25tOGZxZzVRZWZ0ZlcxYVpIZjI2N0dRbWM1ZEhvVS1nZUhiMjNnMTY0NUZINC1RRFVxSmJNQk5SWnfSAWNBVV95cUxQNWZSV3FoOUZRX2FWVHQ3c29TT3JpdjdSRDRuazZxWlh3SFczSnkzU2M0Q0luMG95bmFiS3RlZzRJWm82bVh6QW5lWk9hUTJBdFhYQlB3ZXpHX3pNSjlFQXN6M1k?oc=5",
+      "published": "Sat, 10 Jan 2026 08:00:00 GMT",
+      "analyst": "維他命",
+      "codes": [],
+      "article_date": "2026-01-10",
+      "results": []
+    },
+    {
+      "title": "別急著賣股票！分析師急喊：昨天砍的都在「阿呆谷」　背後原因曝光 - 三立新聞",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE92bl9HNXdWVkFrdVlWWVgzNGtCbGJRb1BOSTFGVEkxTkJGNzlCUmpVbGwyS01KZXQ0c3hMbXUzbkEyR3dTVV9tS9IBTEFVX3lxTE90RzRwTVpXazREOWtRX28yQTdtelRNMnRpR0duRTA4REEzUVZTMDU4U0M5VGdkWE5RakpyNHlyRExpRHRZVzM1S0otOUc?oc=5",
+      "published": "Thu, 17 Dec 2026 08:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-12-17",
+      "results": []
+    },
+    {
+      "title": "小資買ETF能翻身？每月存1萬「滾成千萬」 分析師：2類型別碰 - TVBS新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9XOE5GLTlvenJpWjNHTmc4bDh1bkRmVk9JZlNVd1ZyejNOblRISGp1N3RhWTcySVpkejNyeE9JQU9fU2ZIUjloTGFuUjlLRzg?oc=5",
+      "published": "Mon, 07 Dec 2026 08:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-12-07",
+      "results": []
+    },
+    {
+      "title": "【投顧維他命】郭哲榮分析師：記憶體狂潮！「晶豪科」20秒鎖死，下一檔「翻倍神藥」在這裡｜股質流師 - 方格子 - vocus",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9iZDY4VlZiQk9ZTTdCWHRXajhGemtzNjZGV1k3a1hwU2lEdjlZejVITy1rTXRTRUp0bFVaRXRwdzB4aDBqYmQzRmZ1eV9HS1lINzVZaGV2VG1TRTdWMUHSAWNBVV95cUxNY0VvdXRTa0pHVElTWXVqME9JRXpiNmlGclpuWjJUUDR6Ni1ZRXBaY214YjBOR2FWVGpObkV5SElIQ0ItQmVBMHBDdlAxUUs1clJ1TkhnUnRuemVSY0l6bl8zYkk?oc=5",
+      "published": "Tue, 30 Dec 2025 08:00:00 GMT",
+      "analyst": "維他命",
+      "codes": [],
+      "article_date": "2025-12-30",
+      "results": []
+    },
+    {
+      "title": "【投顧維他命】郭哲榮分析師：台積電「核爆級」營收炸裂！AI 假影騙過巴菲特？封關前的最後逃生門在哪？ - vocus.cc",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5LZkhqaGZrVnBZdF95R2pEMXplbnZQa3lBb01xMmJvazhNLUZuWGRuMksxZW9iVUVidXQzNUVPeG1UcFN1eDNrc2c2SWd6cERWRnhjMVBQS0s5MUVBM0HSAWNBVV95cUxPTjg1Y3hhMnFPTFcyYjlLaW1rRmE3Ry1tVVdPTEJ4Tk1MZVVPUGg3eUlJZWJleExmLS1KeVRRV1lMbk1SbEdJOFZheUxlQnF1M3J6ZjJVLU04OTh0VFI1c0o2RFE?oc=5",
+      "published": "Tue, 10 Feb 2026 08:00:00 GMT",
+      "analyst": "維他命",
+      "codes": [],
+      "article_date": "2026-02-10",
+      "results": []
+    },
+    {
+      "title": "不是台積電！分析師點名「這5檔」股票加倍買進：有望大幅跑贏大盤 - 三立新聞",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFB1SF9VUzltanp2QVZYU2tkZDVEX1RZeU9TWFlOYkFJQmFjYkRWd1BBVlJOSmJTZXJ5WjRhQVotSjdOQVNEWWV4Q9IBTEFVX3lxTFB5QkFhZk1fU0stYVpBSkZNakR2UGxEVFlIWmdVS1d3UjVvSV9sRDg2ODIwQU9qQ0k4UnNXWldkbmVhczY3RTByc0pQOVI?oc=5",
+      "published": "Wed, 04 Feb 2026 08:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-02-04",
+      "results": []
+    },
+    {
+      "title": "台股反彈840點還有大戲？分析師押寶「5檔名單」台積電也在內 2027年AI行情提前布局 - Yahoo股市",
+      "url": "https://news.google.com/rss/articles/CBMi1gNBVV95cUxPckdoQnNJSmY2bFRTcWVEWUI4SUwzdjB4cTNEVGt4S3ZWRHVhdFFsbGJfVTJUMzd4cnJDMXB1SXdrTjNZQW9fazJNYWV6TXBQbjk1Rlg1SmEwR21UaFBRUUFleDB6cW1PU3ZLVFpPMjl3anpXTGp5S1BNUzVocDdkNU9KRHpkaWJxam1mNUNJMXpIZ2VHcG5GR3dyVFR1aTlwNy1lRVk0dWNrOEI3eFA5MUJHdGUtNXF3cUtCT2lEMTc2SWtzRlA5blFJR0VuWlRMaVJuSGFTc0VSbkVNVUpCdUFHem5WQm85RWw5S2ZTRG5IODNOdU9YRmEtYTR4T2RrNk9RVm81dlpidDRRcktSeXlpQnI3dUk2aFc0OFlDaVhGRTBERER3djJ2cy1OaFF0R0thOE1fRmxvNDcxQ1NReHFfTmFxVWMyNFVCWkd1R2NmcHQ3akppYWxBY0NBekxQR3doTFhwOXZFMWlHV29SWnpNdUVMZmp2R2tacGdZMnphcjZqYTBfLVVlR3VObVNfYmpPT1NMZEpZMnBXYUhqZVg1NGNxblRrbjNDb3RzRUszSVVfc2hibFRwYjNIcktWYW1lYU1qT3NCLTVnLWpWTVVaNl9Wdw?oc=5",
+      "published": "Sun, 13 Dec 2026 08:00:00 GMT",
+      "analyst": "押寶",
+      "codes": [
+        "2027"
+      ],
+      "article_date": "2026-12-13",
+      "results": [
+        {
+          "code": "2027",
+          "t3_return": 6.05,
+          "win": true
+        }
+      ]
+    },
+    {
+      "title": "美股激烈反應CSP與Intel財報 分析師看好台股AI供應鏈 - udn",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5iTEFOaU9rOHRiNnlZb093ODlWUEtHRW5DejZBSjVLQ0ZGN1N2UzAySEpnMmo1bEw5LVo5S25EWHQ0dHl3R1R0V01jNzdQdDhT0gFWQVVfeXFMT2dMWENldWYxeVNRckxmR2hhR2RqWTN2NGY4Z1VXZHhSal9rbmdSWXZMY25yMTZtOVZaemhiUHlhQ0xMcGdSVXZxVm80MHhlV2FURFNfZ1E?oc=5",
+      "published": "Sun, 01 Nov 2026 07:00:00 GMT",
+      "analyst": null,
+      "codes": [],
+      "article_date": "2026-11-01",
       "results": []
     }
   ],
@@ -6627,11 +6734,12 @@
       "confidence": "樣本不足"
     },
     "追蹤報告": {
-      "recommendations": 1,
+      "recommendations": 2,
       "measurable": 1,
       "wins": 0,
       "avg_return": 0.27,
       "stocks": {
+        "3260": 1,
         "2027": 1
       },
       "win_rate": 0.0,
@@ -6645,8 +6753,19 @@
       "stocks": {},
       "win_rate": null,
       "confidence": "樣本不足"
+    },
+    "押寶": {
+      "recommendations": 1,
+      "measurable": 1,
+      "wins": 1,
+      "avg_return": 6.05,
+      "stocks": {
+        "2027": 1
+      },
+      "win_rate": 100.0,
+      "confidence": "樣本不足"
     }
   },
-  "last_scan": "2026-12-29T18:09+00:00",
+  "last_scan": "2026-12-30T17:47+00:00",
   "method": "僅接受明確可辨識的分析師姓名＋存在於當期股票資料的4位代號；以文章日期後第3個交易日收盤相對報酬計算，未完成T+3不計入勝率。"
 }
