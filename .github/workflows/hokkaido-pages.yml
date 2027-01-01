@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'hokkaido.html'
+      - 'accounting/**'
       - '.github/workflows/hokkaido-pages.yml'
   workflow_dispatch:
 
