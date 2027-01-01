@@ -1,76 +1,76 @@
 {
   "version": "1.0",
-  "generated_at": "2027-01-01T11:26+08:00",
+  "generated_at": "2027-01-02T02:20+08:00",
   "method": "歷史收盤＋成交量 walk-forward；每個訊號只使用當日及以前資料，T+3 不使用未來資料判斷訊號。",
-  "events": 28345,
+  "events": 28206,
   "stocks_tested": 1083,
   "baseline": {
-    "samples": 237918,
+    "samples": 236871,
     "hit_2pct_t3_rate": 33.4,
     "close_2pct_t3_rate": 24.4
   },
   "tiers": {
     "A_強突破": {
-      "samples": 10571,
-      "hit": 4452,
-      "close_win": 3229,
-      "stop": 4075,
+      "samples": 10519,
+      "hit": 4429,
+      "close_win": 3212,
+      "stop": 4058,
       "avg_max_return": 2.84,
       "avg_close_return": 0.43,
       "hit_rate": 42.1,
       "close_win_rate": 30.5,
-      "stop_rate": 38.5
+      "stop_rate": 38.6
     },
     "C_起漲前": {
-      "samples": 11320,
-      "hit": 3506,
-      "close_win": 2572,
-      "stop": 2831,
+      "samples": 11272,
+      "hit": 3491,
+      "close_win": 2558,
+      "stop": 2824,
       "avg_max_return": 1.76,
       "avg_close_return": 0.07,
       "hit_rate": 31.0,
       "close_win_rate": 22.7,
-      "stop_rate": 25.0
+      "stop_rate": 25.1
     },
     "B_突破確認": {
-      "samples": 6454,
-      "hit": 2623,
-      "close_win": 1876,
-      "stop": 2593,
-      "avg_max_return": 2.6,
-      "avg_close_return": -0.01,
-      "hit_rate": 40.6,
+      "samples": 6415,
+      "hit": 2608,
+      "close_win": 1864,
+      "stop": 2581,
+      "avg_max_return": 2.59,
+      "avg_close_return": -0.03,
+      "hit_rate": 40.7,
       "close_win_rate": 29.1,
       "stop_rate": 40.2
     }
   },
   "score_buckets": {
     "90-99": {
-      "samples": 9409,
-      "hit": 3907,
-      "close_win": 2839,
+      "samples": 9363,
+      "hit": 3887,
+      "close_win": 2824,
       "hit_rate": 41.5,
       "close_win_rate": 30.2
     },
     "70-79": {
-      "samples": 5538,
-      "hit": 1804,
-      "close_win": 1300,
+      "samples": 5514,
+      "hit": 1795,
+      "close_win": 1293,
       "hit_rate": 32.6,
-      "close_win_rate": 23.5
+      "close_win_rate": 23.4
     },
     "80-89": {
-      "samples": 8772,
-      "hit": 3269,
-      "close_win": 2362,
+      "samples": 8725,
+      "hit": 3253,
+      "close_win": 2348,
       "hit_rate": 37.3,
       "close_win_rate": 26.9
     },
     "60-69": {
-      "samples": 4595,
-      "hit": 1583,
-      "close_win": 1162,
-      "hit_rate": 34.5,
+      "samples": 4573,
+      "hit": 1575,
+      "close_win": 1155,
+      "hit_rate": 34.4,
       "close_win_rate": 25.3
     },
     "50-59": {
