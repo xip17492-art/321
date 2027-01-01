@@ -1,19 +1,19 @@
 {
   "version": "3.6",
-  "generated_at": "2026-12-31T18:01+00:00",
+  "generated_at": "2027-01-01T03:26+00:00",
   "source": "TAIEX daily history via Yahoo Finance chart API; margin via TWSE MI_MARGN official report",
   "latest": {
-    "date": "2026-12-30",
-    "close": 39075.91015625,
-    "drawdown_pct": -21.57,
-    "rsi14": 52.0,
-    "return_5d_pct": 1.06,
-    "return_20d_pct": -5.93,
-    "recovery_needed_pct": 27.5
+    "date": "2026-12-31",
+    "close": 38835.26953125,
+    "drawdown_pct": -22.05,
+    "rsi14": 49.8,
+    "return_5d_pct": 4.2,
+    "return_20d_pct": -5.86,
+    "recovery_needed_pct": 28.3
   },
   "fear_greed": {
-    "fear_index": 31.3,
-    "greed_index": 68.7,
+    "fear_index": 31.9,
+    "greed_index": 68.1,
     "label": "貪婪"
   },
   "margin": {
@@ -23,7 +23,7 @@
     "series": []
   },
   "bottom_signal": {
-    "score": 27.7,
+    "score": 28.4,
     "tier": "⚪ 非抄底區",
     "rule": "歷史回撤＋RSI＋5日跌幅＋融資餘額高點回落綜合；融資餘額快速下降只視為去槓桿/強制賣壓代理，不等於真正爆倉金額。"
   },
@@ -101,15 +101,15 @@
     {
       "peak_date": "2026-10-06",
       "peak": 49822.55078125,
-      "trough_date": "2026-12-30",
-      "trough": 39075.91015625,
+      "trough_date": "2026-12-31",
+      "trough": 38835.26953125,
       "mdd": -27.67674778293244
     }
   ],
   "data_coverage": {
-    "days": 7228,
+    "days": 7229,
     "start": "1997-07-02",
-    "end": "2026-12-30",
+    "end": "2026-12-31",
     "window_years": 28.7
   }
 }
